@@ -254,6 +254,7 @@
   object-fit: cover;
   border-radius: var(--radius-sm);
   flex-shrink: 0;
+  align-self: flex-start;
 }
 
 .clip-body {
