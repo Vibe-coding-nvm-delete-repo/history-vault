@@ -235,7 +235,7 @@
 
 .clips-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
   gap: 16px;
 }
 
@@ -249,7 +249,7 @@
 }
 
 .clip-thumb {
-  width: 128px;
+  width: 112px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-sm);

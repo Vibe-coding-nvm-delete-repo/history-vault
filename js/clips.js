@@ -34,11 +34,11 @@ window.HV_CLIPS = (() => {
   function renderClipsView(container, emptyEl, onPlay, onChanged) {
     const clips = getAllClips();
     container.innerHTML = "";
+    emptyEl.hidden = true;
     if (clips.length === 0) {
-      emptyEl.hidden = false;
+      container.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p class="empty-title">No saved clips yet. Press B while watching any documentary to save a timestamped clip.</p></div>';
       return 0;
     }
-    emptyEl.hidden = true;
     const frag = document.createDocumentFragment();
     clips.forEach((c) => frag.appendChild(buildClipCard(c, onPlay, onChanged)));
     container.appendChild(frag);

@@ -12,6 +12,7 @@ window.HV_PLAYER = (() => {
   let ytApiReady = false;
   let ytPlayer = null;
   let pendingVideoId = null;
+  let pendingStartSec = 0;
   let timelineTimer = null;
   let saveTimer = null;
   let sleepTimerId = null;
@@ -120,7 +121,7 @@ window.HV_PLAYER = (() => {
       events: {
         onReady: () => {
           applyPrefs();
-          if (pendingVideoId) { mountOrLoad(pendingVideoId); pendingVideoId = null; }
+          if (pendingVideoId) { const s = pendingStartSec; pendingStartSec = 0; mountOrLoad(pendingVideoId, s); pendingVideoId = null; }
         },
         onStateChange: handleStateChange,
       },
@@ -150,6 +151,7 @@ window.HV_PLAYER = (() => {
 
   function mountOrLoad(videoId, forcedStartSec = 0) {
     pendingVideoId = videoId;
+    pendingStartSec = forcedStartSec;
     isPlaying = true;
     syncUI();
     const startSeconds = forcedStartSec > 0 ? Math.floor(forcedStartSec) : getResumeSeconds(videoId);
@@ -157,6 +159,7 @@ window.HV_PLAYER = (() => {
       ytPlayer.loadVideoById({ videoId, startSeconds, suggestedQuality: "hd1080" });
       applyPrefs();
       pendingVideoId = null;
+      pendingStartSec = 0;
       return;
     }
     if (ytApiReady) { prewarmPlayer(); return; }
