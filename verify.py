@@ -182,11 +182,17 @@ try:
         page.wait_for_selector("#clipsView:not([hidden])")
         assert page.locator("#clipsView .clip-card").count() == 1, "Clip card missing in Clips tab"
 
-        # Direct per-video URL deep-link check
+        # Direct per-video URL deep-link check + progress preservation on click-out
         origin = page.evaluate("() => window.location.origin")
         page.goto(f"{origin}/13-the-assyrians-empire-of-iron?t=45", wait_until="domcontentloaded")
         page.wait_for_selector("#theaterModal:not([hidden])")
         assert "Assyrians" in page.text_content("#theaterTitle"), "Deep-link slug did not open theater"
+        page.keyboard.press("5")
+        page.click("#theaterModal", position={"x": 5, "y": 5})
+        page.wait_for_function("() => document.getElementById('theaterModal').hidden === true")
+        assert page.locator("#continueSection:not([hidden])").count() == 1, "Continue Watching did not appear after click-out"
+        page.locator("#continueRail .doc-card").first.click()
+        page.wait_for_selector("#theaterModal:not([hidden])")
         page.click("#theaterNextBtn")
         assert page.evaluate("() => window.location.pathname") != "/13-the-assyrians-empire-of-iron", "Next button did not step"
         page.keyboard.press("Escape")

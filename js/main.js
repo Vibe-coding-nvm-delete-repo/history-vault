@@ -324,8 +324,8 @@
 
   let lastBookmarkSec = null;
   function closeTheater() {
-    state.activeDocId = null;
     player.stopPlayback();
+    state.activeDocId = null;
     els.theaterModal.hidden = true;
     if (els.bookmarkNoteBar) els.bookmarkNoteBar.hidden = true;
     router.clearVideoUrl();

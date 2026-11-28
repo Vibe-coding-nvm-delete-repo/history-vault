@@ -333,6 +333,7 @@ window.HV_RENDER = (() => {
   function openTheater(els, id, updateCountsFn, opts = {}) {
     const doc = docsById.get(id);
     if (!doc) return;
+    if (state.activeDocId !== id) player.persistCurrentProgress?.();
     state.activeDocId = id;
     recordHistory(id);
     updateCountsFn();

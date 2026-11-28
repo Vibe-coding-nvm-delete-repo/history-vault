@@ -13,6 +13,7 @@ window.HV_PLAYER = (() => {
   let ytPlayer = null;
   let pendingVideoId = null;
   let pendingStartSec = 0;
+  let lastKnownSec = { id: null, sec: 0 };
   let timelineTimer = null;
   let saveTimer = null;
   let sleepTimerId = null;
@@ -105,6 +106,7 @@ window.HV_PLAYER = (() => {
       syncUI();
     } else if (e.data === window.YT.PlayerState.PAUSED) {
       isPlaying = false;
+      persistCurrentProgress();
       syncUI();
     } else if (e.data === window.YT.PlayerState.ENDED && autoPlayNext && onEndedCallback) {
       onEndedCallback();
@@ -159,6 +161,7 @@ window.HV_PLAYER = (() => {
     isPlaying = true;
     syncUI();
     const startSeconds = forcedStartSec > 0 ? Math.floor(forcedStartSec) : getResumeSeconds(videoId);
+    lastKnownSec = { id: videoId, sec: startSeconds };
     if (ytPlayer?.loadVideoById) {
       ytPlayer.loadVideoById({ videoId, startSeconds, suggestedQuality: "hd1080" });
       applyPrefs();
@@ -173,9 +176,18 @@ window.HV_PLAYER = (() => {
     mount.innerHTML = `<iframe id="ytFallbackFrame" title="Documentary Player" src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${startParam}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   }
 
+  function persistCurrentProgress() {
+    const doc = docsById.get(state.activeDocId);
+    if (!doc) return;
+    const t = getCurrentTimeSafe();
+    const sec = t >= 10 ? t : (lastKnownSec.id === doc.id ? lastKnownSec.sec : 0);
+    if (sec >= 10) saveProgress(doc.id, sec, getTotalDuration(doc));
+  }
+
   function seek(seconds) {
+    if (state.activeDocId && seconds >= 10) lastKnownSec = { id: state.activeDocId, sec: seconds };
     const vid = document.getElementById("adFreeVideo");
-    if (vid) { vid.currentTime = seconds; vid.play().catch(() => {}); updateTimelineUI(seconds); return; }
+    if (vid) { vid.currentTime = seconds; vid.play().catch(() => {}); updateTimelineUI(seconds); persistCurrentProgress(); return; }
     if (ytPlayer?.seekTo) {
       ytPlayer.seekTo(seconds, true);
       ytPlayer.playVideo();
@@ -184,6 +196,7 @@ window.HV_PLAYER = (() => {
       if (frame && state.activeDocId) frame.src = `https://www.youtube-nocookie.com/embed/${state.activeDocId}?autoplay=1&rel=0&playsinline=1&start=${seconds}`;
     }
     updateTimelineUI(seconds);
+    persistCurrentProgress();
   }
 
   function getCurrentTimeSafe() {
@@ -217,6 +230,7 @@ window.HV_PLAYER = (() => {
     els.liveClock.textContent = `${formatTimestamp(curSec)} / ${formatTimestamp(totalSec)}`;
     updateActiveChapter(enriched[doc.id]?.chapters || [], curSec);
     window.HV_SPONSORBLOCK?.checkSkip(doc.id, curSec, seek, els.liveChapterLabel);
+    if (curSec >= 10) lastKnownSec = { id: doc.id, sec: curSec };
     if (++tickCount % 4 === 0 && curSec > 10) saveProgress(doc.id, curSec, totalSec);
   }
 
@@ -238,8 +252,7 @@ window.HV_PLAYER = (() => {
   function stopPlayback() {
     pendingVideoId = null;
     if (timelineTimer) { clearInterval(timelineTimer); timelineTimer = null; }
-    const doc = docsById.get(state.activeDocId);
-    if (doc) saveProgress(doc.id, getCurrentTimeSafe(), getTotalDuration(doc));
+    persistCurrentProgress();
     document.getElementById("adFreeVideo")?.remove();
     const ytEl = document.getElementById("ytPlayerMount");
     if (ytEl) ytEl.hidden = false;
@@ -300,6 +313,9 @@ window.HV_PLAYER = (() => {
     document.getElementById("ctrlSponsorBtn")?.addEventListener("click", (e) => window.HV_SPONSORBLOCK?.toggleEnabled(e.currentTarget));
     document.getElementById("ctrlAdFreeBtn")?.addEventListener("click", (e) => switchAdFree(e.currentTarget));
     els.ctrlFsBtn.addEventListener("click", toggleFullscreen);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) persistCurrentProgress(); });
+    window.addEventListener("pagehide", persistCurrentProgress);
+    window.addEventListener("beforeunload", persistCurrentProgress);
     els.speedPills.addEventListener("click", (e) => { const btn = e.target.closest(".speed-pill"); if (btn) setSpeedFast(btn.dataset.speed); });
     els.scrubWrap.addEventListener("click", (e) => {
       const doc = docsById.get(state.activeDocId);
@@ -309,5 +325,5 @@ window.HV_PLAYER = (() => {
     });
   }
 
-  return { mountOrLoad, cueOnHover, seek, startTimer, stopPlayback, updateTimelineUI, togglePlayPause, toggleMuteFast, stepSpeed, getCurrentTimeSafe, getTotalDuration, toggleFullscreen, bindControls };
+  return { mountOrLoad, cueOnHover, seek, startTimer, stopPlayback, persistCurrentProgress, updateTimelineUI, togglePlayPause, toggleMuteFast, stepSpeed, getCurrentTimeSafe, getTotalDuration, toggleFullscreen, bindControls };
 })();
