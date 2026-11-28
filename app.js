@@ -1271,6 +1271,7 @@
     timelineTimer = setInterval(() => updateLiveTimelineUI(), 1000);
 
     els.theaterModal.hidden = false;
+    document.body.classList.add("theater-open");
     document.body.style.overflow = "hidden";
     els.closeTheaterBtn.focus();
   }
@@ -1291,8 +1292,9 @@
       if (frame) frame.src = "";
     }
     els.theaterModal.hidden = true;
+    document.body.classList.remove("theater-open");
     document.body.style.overflow = "";
-    render();
+    if (state.view === "history") render();
   }
 
   // Custom Video, Volume & Speed Control Deck Wiring (0ms response)
