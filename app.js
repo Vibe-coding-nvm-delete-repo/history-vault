@@ -698,7 +698,12 @@
   function renderHero() {
     const featured = docs[0];
     if (!featured) return;
-    els.heroSection.hidden = state.view !== "browse" || state.era !== "All" || state.category !== "All" || state.search.trim() !== "";
+    els.heroSection.hidden =
+      state.view !== "browse" ||
+      state.era !== "All" ||
+      state.category !== "All" ||
+      state.gemsOnly ||
+      state.search.trim() !== "";
     if (els.heroSection.hidden) return;
 
     const eraColor = ERA_COLORS[featured.era] || "#E5A93C";
@@ -889,7 +894,13 @@
 
     const filtered = getFilteredDocs().filter((d) => !showTopRail || !topIds.has(d.id));
     const viewTitles = {
-      browse: showTopRail ? "Explore All Eras" : state.era !== "All" ? state.era : "All Time Periods",
+      browse: showTopRail
+        ? "Explore All Eras"
+        : state.gemsOnly
+          ? "Hidden Gems"
+          : state.era !== "All"
+            ? state.era
+            : "All Time Periods",
       timeline: "World History Branched Timeline (10,000 BCE – Present)",
       watchLater: "Watch Later Queue",
       saved: "Saved Favorites",
