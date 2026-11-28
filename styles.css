@@ -1250,7 +1250,7 @@ select:focus-visible {
   padding: 0 14px;
   border: none;
   border-radius: var(--radius-pill);
-  background: var(--bg-elevated);
+  background: color-mix(in srgb, var(--era-color, var(--accent)) 10%, var(--bg-elevated));
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 600;
@@ -1260,8 +1260,14 @@ select:focus-visible {
 }
 
 .jump-node:hover {
-  background: var(--bg-hover);
+  background: color-mix(in srgb, var(--era-color, var(--accent)) 20%, var(--bg-elevated));
   transform: translateY(-1px);
+}
+
+.jump-icon {
+  display: grid;
+  place-items: center;
+  color: var(--era-color, var(--accent));
 }
 
 .jump-span {
@@ -1274,17 +1280,18 @@ select:focus-visible {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  padding-left: 34px;
+  gap: 36px;
+  padding-left: 44px;
 }
 
 .timeline-spine::before {
   content: "";
   position: absolute;
-  left: 11px;
-  top: 14px;
-  bottom: 14px;
-  width: 2px;
+  left: 17px;
+  top: 20px;
+  bottom: 20px;
+  width: 3px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(
     180deg,
     #F59E0B 0%,
@@ -1295,44 +1302,73 @@ select:focus-visible {
     #EF4444 86%,
     #34D399 100%
   );
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
 .era-branch {
   position: relative;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--era-color, var(--accent)) 14%, transparent), transparent 55%),
+    color-mix(in srgb, var(--era-color, var(--accent)) 4%, var(--bg-elevated));
 }
 
 .era-node-marker {
   position: absolute;
-  left: -34px;
-  top: 4px;
-  width: 24px;
-  height: 24px;
+  left: -44px;
+  top: 22px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: var(--bg-base);
+  background: color-mix(in srgb, var(--era-color, var(--accent)) 20%, var(--bg-base));
+  color: var(--era-color, var(--accent));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--era-color, var(--accent)) 45%, transparent);
   display: grid;
   place-items: center;
   z-index: 2;
 }
 
-.era-node-core {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--era-color, var(--accent));
-  box-shadow: 0 0 14px var(--era-color, var(--accent));
-}
-
 .era-branch-header {
+  position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
-  padding: 14px 18px;
+  margin-bottom: 18px;
+  padding: 14px 18px 14px 20px;
   border-radius: var(--radius-md);
-  background: var(--bg-elevated);
+  background: rgba(9, 9, 12, 0.55);
+}
+
+.era-branch-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--era-color, var(--accent));
+}
+
+.era-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.era-num-badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--era-color, var(--accent));
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
 }
 
 .era-branch-span {
@@ -1342,12 +1378,11 @@ select:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--era-color, var(--accent));
-  margin-bottom: 3px;
 }
 
 .era-branch-title {
   margin: 0 0 4px;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
 }
 
@@ -1358,12 +1393,12 @@ select:focus-visible {
 }
 
 .era-branch-count {
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--era-color, var(--accent)) 14%, transparent);
   font-size: 12px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--era-color, var(--accent));
   white-space: nowrap;
 }
 
@@ -1377,13 +1412,13 @@ select:focus-visible {
 .branch-card {
   position: relative;
   border-radius: var(--radius-md);
-  background: var(--bg-card);
+  background: rgba(16, 16, 22, 0.85);
   padding: 10px;
   transition: background 140ms ease, transform 140ms ease;
 }
 
 .branch-card:hover {
-  background: var(--bg-hover);
+  background: color-mix(in srgb, var(--era-color, var(--accent)) 10%, var(--bg-hover));
   transform: translateY(-2px);
 }
 
@@ -1392,9 +1427,9 @@ select:focus-visible {
   align-items: center;
   gap: 6px;
   margin-bottom: 8px;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--era-color, var(--accent)) 14%, transparent);
   color: var(--era-color, var(--accent));
   font-size: 12px;
   font-weight: 700;
@@ -1552,27 +1587,26 @@ select:focus-visible {
   }
 
   .timeline-spine {
-    padding-left: 24px;
-    gap: 28px;
+    padding-left: 34px;
+    gap: 24px;
   }
 
   .timeline-spine::before {
-    left: 7px;
+    left: 13px;
+  }
+
+  .era-branch {
+    padding: 14px;
   }
 
   .era-node-marker {
-    left: -24px;
-    width: 16px;
-    height: 16px;
-  }
-
-  .era-node-core {
-    width: 9px;
-    height: 9px;
+    left: -34px;
+    width: 28px;
+    height: 28px;
   }
 
   .era-branch-header {
-    padding: 12px 14px;
+    padding: 12px 14px 12px 16px;
   }
 
   .theater-backdrop {

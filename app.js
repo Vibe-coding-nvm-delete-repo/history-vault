@@ -14,6 +14,16 @@
     "Cold War & Modern": "#34D399",
   };
 
+  const ERA_ICONS = {
+    "Prehistory & Origins": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+    "Ancient Civilizations": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+    "Medieval & Renaissance": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>',
+    "Early Modern & Revolutions": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    "19th Century & Industry": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>',
+    "World Wars (1914–1945)": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    "Cold War & Modern": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>',
+  };
+
   const ERA_SUMMARIES = {
     "Prehistory & Origins": "From deep geological forces and early human survival to the first megalithic sanctuaries at Göbekli Tepe.",
     "Ancient Civilizations": "The rise of monumental empires along the Nile, Mediterranean, Mesoamerica, and East Asia.",
@@ -712,19 +722,21 @@
     const jumpBar = document.createElement("div");
     jumpBar.className = "timeline-jump-bar";
     eras.forEach((era) => {
+      if (state.era !== "All" && era.id !== state.era) return;
       const color = ERA_COLORS[era.id] || "#E5A93C";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "jump-node";
-      const dot = document.createElement("span");
-      dot.className = "era-dot";
-      dot.style.background = color;
+      btn.style.setProperty("--era-color", color);
+      const ico = document.createElement("span");
+      ico.className = "jump-icon";
+      ico.innerHTML = ERA_ICONS[era.id] || "";
       const lbl = document.createElement("span");
       lbl.textContent = era.id;
       const sp = document.createElement("span");
       sp.className = "jump-span";
       sp.textContent = era.span;
-      btn.append(dot, lbl, sp);
+      btn.append(ico, lbl, sp);
       btn.addEventListener("click", () => {
         const target = document.getElementById(`era-branch-${era.order}`);
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -771,27 +783,35 @@
 
       const marker = document.createElement("div");
       marker.className = "era-node-marker";
-      const core = document.createElement("div");
-      core.className = "era-node-core";
-      marker.appendChild(core);
+      marker.innerHTML = ERA_ICONS[era.id] || '<div class="era-node-core"></div>';
+
+      const totalMin = eraDocs.reduce((acc, d) => acc + d.durationMin, 0);
+      const hrs = (totalMin / 60).toFixed(1);
 
       const header = document.createElement("div");
       header.className = "era-branch-header";
       const left = document.createElement("div");
+      const badgeRow = document.createElement("div");
+      badgeRow.className = "era-badge-row";
+      const numBadge = document.createElement("span");
+      numBadge.className = "era-num-badge";
+      numBadge.textContent = `ERA 0${era.order}`;
       const span = document.createElement("span");
       span.className = "era-branch-span";
       span.textContent = era.span;
+      badgeRow.append(numBadge, span);
+
       const title = document.createElement("h3");
       title.className = "era-branch-title";
       title.textContent = era.id;
       const desc = document.createElement("p");
       desc.className = "era-branch-desc";
       desc.textContent = ERA_SUMMARIES[era.id] || "";
-      left.append(span, title, desc);
+      left.append(badgeRow, title, desc);
 
       const count = document.createElement("span");
       count.className = "era-branch-count";
-      count.textContent = `${eraDocs.length} ${eraDocs.length === 1 ? "film" : "films"}`;
+      count.textContent = `${eraDocs.length} ${eraDocs.length === 1 ? "film" : "films"} · ${hrs} hrs`;
       header.append(left, count);
 
       const cardsGrid = document.createElement("div");
@@ -803,7 +823,7 @@
         if (pInfo) {
           const pTag = document.createElement("span");
           pTag.className = "branch-period-tag";
-          pTag.textContent = pInfo.label;
+          pTag.innerHTML = `${ICONS.clock}<span>${pInfo.label}</span>`;
           card.insertBefore(pTag, card.firstChild);
         }
         cardsGrid.appendChild(card);
