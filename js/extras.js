@@ -12,7 +12,7 @@ window.HV_EXTRAS = (() => {
     sectionEl.hidden = !showRail || active.length === 0;
     if (sectionEl.hidden) return;
     const frag = document.createDocumentFragment();
-    active.forEach((d) => frag.appendChild(getCardFn(d)));
+    active.forEach((d) => frag.appendChild(getCardFn(d).cloneNode(true)));
     railEl.innerHTML = "";
     railEl.appendChild(frag);
   }
