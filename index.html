@@ -126,8 +126,14 @@
 
         <button id="hiddenGemsBtn" class="gems-toggle" type="button" aria-pressed="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/></svg>
-          <span>Hidden Gems (26)</span>
+          <span>Hidden Gems</span>
         </button>
+
+        <div class="rating-filter-wrap">
+          <label for="ratingSlider" class="rating-filter-label">Min Rating</label>
+          <input id="ratingSlider" class="rating-slider" type="range" min="8.0" max="9.6" step="0.1" value="8.0" aria-label="Minimum rating filter">
+          <span id="ratingSliderVal" class="rating-filter-val">★ 8.0+</span>
+        </div>
 
         <button id="clearFiltersBtn" class="clear-chip" type="button" hidden>Clear filters ✕</button>
       </div>
@@ -192,18 +198,60 @@
 
       <div class="theater-layout">
         <div class="theater-primary">
-          <div class="player-frame-wrap">
+          <div id="playerContainer" class="player-frame-wrap">
             <div id="ytPlayerMount"></div>
           </div>
 
-          <div class="live-timeline-bar" id="liveTimelineBar">
-            <div class="live-time-row">
-              <span class="live-badge"><span class="live-dot"></span> TIMELINE</span>
-              <span id="liveChapterLabel" class="live-chapter-label">Ready to play</span>
-              <span id="liveClock" class="live-clock">0:00</span>
+          <!-- Lightning-Fast Custom Cinema Control Deck -->
+          <div class="custom-controls" id="customControls" aria-label="Video playback controls">
+            <div class="scrub-wrap" id="scrubWrap" role="slider" aria-label="Seek video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="scrub-track">
+                <div id="liveProgressFill" class="scrub-fill" style="width: 0%"></div>
+                <div id="scrubThumb" class="scrub-thumb" style="left: 0%"></div>
+              </div>
+              <div class="scrub-chapter-row">
+                <span class="live-badge"><span class="live-dot"></span> LIVE CHAPTER</span>
+                <span id="liveChapterLabel" class="live-chapter-label">Ready to play</span>
+                <span id="liveClock" class="live-clock">0:00 / 0:00</span>
+              </div>
             </div>
-            <div class="live-progress-track">
-              <div id="liveProgressFill" class="live-progress-fill" style="width: 0%"></div>
+
+            <div class="controls-row">
+              <div class="ctrl-group">
+                <button id="ctrlPlayBtn" class="ctrl-btn ctrl-btn--play" type="button" aria-label="Play or Pause (Space)" title="Play / Pause (Space)">
+                  <svg id="ctrlPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <button id="ctrlBackBtn" class="ctrl-btn" type="button" aria-label="Rewind 10 seconds (J)" title="-10s (J)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span class="ctrl-mini">10</span>
+                </button>
+                <button id="ctrlFwdBtn" class="ctrl-btn" type="button" aria-label="Forward 10 seconds (L)" title="+10s (L)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span class="ctrl-mini">10</span>
+                </button>
+
+                <div class="vol-cluster">
+                  <button id="ctrlMuteBtn" class="ctrl-btn" type="button" aria-label="Mute or Unmute (M)" title="Mute / Unmute (M)">
+                    <svg id="ctrlVolIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                  <input id="ctrlVolumeSlider" class="vol-slider" type="range" min="0" max="100" value="85" aria-label="Volume">
+                  <span id="ctrlVolPct" class="vol-pct">85%</span>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="speed-pills" id="speedPills" role="group" aria-label="Playback speed">
+                  <button class="speed-pill" data-speed="0.75" type="button">0.75x</button>
+                  <button class="speed-pill is-active" data-speed="1" type="button">1x</button>
+                  <button class="speed-pill" data-speed="1.25" type="button">1.25x</button>
+                  <button class="speed-pill" data-speed="1.5" type="button">1.5x</button>
+                  <button class="speed-pill" data-speed="1.75" type="button">1.75x</button>
+                  <button class="speed-pill" data-speed="2" type="button">2x</button>
+                </div>
+                <button id="ctrlFsBtn" class="ctrl-btn" type="button" aria-label="Fullscreen (F)" title="Fullscreen (F)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+              </div>
             </div>
           </div>
 

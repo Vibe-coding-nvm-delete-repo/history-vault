@@ -522,6 +522,39 @@ select:focus-visible {
   font-weight: 700;
 }
 
+.rating-filter-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+}
+
+.rating-filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.rating-slider {
+  width: 90px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.rating-filter-val {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  min-width: 46px;
+}
+
 .schedule-pills {
   display: flex;
   align-items: center;
@@ -903,20 +936,166 @@ select:focus-visible {
   border: 0;
 }
 
-/* Live Timeline Progress Bar */
-.live-timeline-bar {
+/* Custom Lightning-Fast Video Control Deck */
+.custom-controls {
   background: var(--bg-card);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  padding: 10px 14px 12px;
   margin-bottom: 14px;
 }
 
-.live-time-row {
+.scrub-wrap {
+  cursor: pointer;
+  padding: 6px 0 8px;
+}
+
+.scrub-track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  margin-bottom: 10px;
+}
+
+.scrub-wrap:hover .scrub-track {
+  height: 8px;
+}
+
+.scrub-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), var(--accent-emerald));
+  pointer-events: none;
+}
+
+.scrub-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.scrub-chapter-row {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  margin-bottom: 8px;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ctrl-btn:hover {
+  background: var(--bg-hover);
+}
+
+.ctrl-btn--play {
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ctrl-btn--play:hover {
+  background: #f0b84f;
+}
+
+.ctrl-mini {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vol-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  padding: 0 10px 0 2px;
+  border-radius: var(--radius-pill);
+  height: 36px;
+}
+
+.vol-cluster .ctrl-btn {
+  background: transparent;
+  height: 32px;
+  min-width: 32px;
+}
+
+.vol-slider {
+  width: 84px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.vol-pct {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  min-width: 34px;
+  text-align: right;
+}
+
+.speed-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-elevated);
+  padding: 3px;
+  border-radius: var(--radius-pill);
+}
+
+.speed-pill {
+  min-height: 30px;
+  padding: 0 9px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speed-pill:hover {
+  color: var(--text-primary);
+}
+
+.speed-pill.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .live-badge {
@@ -1686,6 +1865,20 @@ select:focus-visible {
   .chapter-btn {
     min-height: 44px;
     padding: 10px;
+  }
+
+  .speed-pills {
+    overflow-x: auto;
+    max-width: calc(100vw - 90px);
+    scrollbar-width: none;
+  }
+
+  .speed-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vol-slider {
+    width: 64px;
   }
 
   .rating-card-head {

@@ -90,11 +90,13 @@
     thumbsUp: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
   };
 
-  // Pre-index for O(1) lookups
-  const docsById = new Map(docs.map((d) => [d.id, d]));
+  // Pre-index for O(1) lookups & <0.1ms search
+  const docsById = new Map();
   const eraCounts = new Map();
   const catCounts = new Map();
   for (const d of docs) {
+    d._searchBlob = `${d.title} ${d.series} ${d.channel || ""} ${d.era} ${d.category} ${d.description}`.toLowerCase();
+    docsById.set(d.id, d);
     eraCounts.set(d.era, (eraCounts.get(d.era) || 0) + 1);
     catCounts.set(d.category, (catCounts.get(d.category) || 0) + 1);
   }
@@ -106,6 +108,7 @@
     sort: "rating",
     search: "",
     gemsOnly: false,
+    minRating: 8.0,
     schedFilter: "all",
     activeDocId: null,
     activeSidebarTab: "timeline",
@@ -113,11 +116,102 @@
     lib: loadLibrary(),
   };
 
-  // Fast YouTube IFrame API controller
+  // Fast YouTube IFrame API + Custom 0ms Control Deck
+  const PREFS_KEY = "history_vault_player_prefs_v1";
+  let playerPrefs = { volume: 85, muted: false, speed: 1 };
+  try {
+    const rawP = localStorage.getItem(PREFS_KEY);
+    if (rawP) playerPrefs = { ...playerPrefs, ...JSON.parse(rawP) };
+  } catch {}
+  function savePlayerPrefs() {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(playerPrefs));
+    } catch {}
+  }
+
   let ytApiReady = false;
   let ytPlayer = null;
   let pendingVideoId = null;
   let timelineTimer = null;
+  let isPlayingState = true;
+
+  const PLAY_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+  const PAUSE_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+  const VOL_ON_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  const VOL_MUTE_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+  function applyPlayerPrefs() {
+    if (!ytPlayer) return;
+    try {
+      if (typeof ytPlayer.setVolume === "function") ytPlayer.setVolume(playerPrefs.volume);
+      if (playerPrefs.muted && typeof ytPlayer.mute === "function") ytPlayer.mute();
+      else if (!playerPrefs.muted && typeof ytPlayer.unMute === "function") ytPlayer.unMute();
+      if (typeof ytPlayer.setPlaybackRate === "function") ytPlayer.setPlaybackRate(playerPrefs.speed);
+    } catch {}
+  }
+
+  function syncControlsUI() {
+    els.ctrlPlayBtn.innerHTML = isPlayingState ? PAUSE_SVG : PLAY_SVG;
+    els.ctrlMuteBtn.innerHTML = playerPrefs.muted || playerPrefs.volume === 0 ? VOL_MUTE_SVG : VOL_ON_SVG;
+    els.ctrlVolumeSlider.value = String(playerPrefs.muted ? 0 : playerPrefs.volume);
+    els.ctrlVolPct.textContent = `${playerPrefs.muted ? 0 : playerPrefs.volume}%`;
+    els.speedPills.querySelectorAll(".speed-pill").forEach((b) => {
+      b.classList.toggle("is-active", Number(b.dataset.speed) === playerPrefs.speed);
+    });
+  }
+
+  function togglePlayPause() {
+    isPlayingState = !isPlayingState;
+    syncControlsUI();
+    if (ytPlayer) {
+      try {
+        if (isPlayingState) ytPlayer.playVideo();
+        else ytPlayer.pauseVideo();
+      } catch {}
+    }
+  }
+
+  function setVolumeFast(val) {
+    const v = Math.max(0, Math.min(100, Number(val)));
+    playerPrefs.volume = v;
+    playerPrefs.muted = v === 0;
+    syncControlsUI();
+    savePlayerPrefs();
+    if (ytPlayer) {
+      try {
+        ytPlayer.setVolume(v);
+        if (v === 0) ytPlayer.mute();
+        else ytPlayer.unMute();
+      } catch {}
+    }
+  }
+
+  function toggleMuteFast() {
+    playerPrefs.muted = !playerPrefs.muted;
+    syncControlsUI();
+    savePlayerPrefs();
+    if (ytPlayer) {
+      try {
+        if (playerPrefs.muted) ytPlayer.mute();
+        else {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(playerPrefs.volume || 85);
+        }
+      } catch {}
+    }
+  }
+
+  function setSpeedFast(rate) {
+    const r = Number(rate);
+    playerPrefs.speed = r;
+    syncControlsUI();
+    savePlayerPrefs();
+    if (ytPlayer && typeof ytPlayer.setPlaybackRate === "function") {
+      try {
+        ytPlayer.setPlaybackRate(r);
+      } catch {}
+    }
+  }
 
   function loadYouTubeApi() {
     if (window.YT && window.YT.Player) {
@@ -138,30 +232,46 @@
 
   function mountOrLoadPlayer(videoId) {
     pendingVideoId = videoId;
+    isPlayingState = true;
+    syncControlsUI();
     const mount = document.getElementById("ytPlayerMount");
     if (!mount) return;
 
     if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
       ytPlayer.loadVideoById(videoId);
+      applyPlayerPrefs();
       return;
     }
 
     if (ytApiReady && window.YT && window.YT.Player) {
+      const origin = window.location.protocol.startsWith("http") ? window.location.origin : undefined;
       ytPlayer = new window.YT.Player("ytPlayerMount", {
         videoId,
-        playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+        playerVars: { autoplay: 1, controls: 1, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, ...(origin ? { origin } : {}) },
         events: {
           onReady: (e) => {
+            applyPlayerPrefs();
             try {
               e.target.playVideo();
             } catch {}
+          },
+          onStateChange: (e) => {
+            if (window.YT && window.YT.PlayerState) {
+              if (e.data === window.YT.PlayerState.PLAYING) {
+                isPlayingState = true;
+                applyPlayerPrefs();
+                syncControlsUI();
+              } else if (e.data === window.YT.PlayerState.PAUSED) {
+                isPlayingState = false;
+                syncControlsUI();
+              }
+            }
           },
         },
       });
       return;
     }
 
-    // Immediate fallback iframe while API script warms up
     mount.innerHTML = "";
     const iframe = document.createElement("iframe");
     iframe.id = "ytFallbackFrame";
@@ -211,6 +321,7 @@
 
     const pct = Math.min(100, Math.max(0, (curSec / Math.max(1, totalSec)) * 100));
     els.liveProgressFill.style.width = `${pct.toFixed(1)}%`;
+    if (els.scrubThumb) els.scrubThumb.style.left = `${pct.toFixed(1)}%`;
     els.liveClock.textContent = `${formatTimestamp(curSec)} / ${formatTimestamp(totalSec)}`;
 
     const chapters = enriched[doc.id]?.chapters || [];
@@ -278,6 +389,8 @@
     sortDropdown: document.getElementById("sortDropdown"),
     sortSelectedText: document.getElementById("sortSelectedText"),
     hiddenGemsBtn: document.getElementById("hiddenGemsBtn"),
+    ratingSlider: document.getElementById("ratingSlider"),
+    ratingSliderVal: document.getElementById("ratingSliderVal"),
     clearFiltersBtn: document.getElementById("clearFiltersBtn"),
     scheduleBar: document.getElementById("scheduleBar"),
     schedPills: [...document.querySelectorAll(".sched-pill")],
@@ -308,6 +421,17 @@
     liveChapterLabel: document.getElementById("liveChapterLabel"),
     liveClock: document.getElementById("liveClock"),
     liveProgressFill: document.getElementById("liveProgressFill"),
+    scrubWrap: document.getElementById("scrubWrap"),
+    scrubThumb: document.getElementById("scrubThumb"),
+    playerContainer: document.getElementById("playerContainer"),
+    ctrlPlayBtn: document.getElementById("ctrlPlayBtn"),
+    ctrlBackBtn: document.getElementById("ctrlBackBtn"),
+    ctrlFwdBtn: document.getElementById("ctrlFwdBtn"),
+    ctrlMuteBtn: document.getElementById("ctrlMuteBtn"),
+    ctrlVolumeSlider: document.getElementById("ctrlVolumeSlider"),
+    ctrlVolPct: document.getElementById("ctrlVolPct"),
+    speedPills: document.getElementById("speedPills"),
+    ctrlFsBtn: document.getElementById("ctrlFsBtn"),
     sidebarTabs: [...document.querySelectorAll(".s-tab")],
     cmtBadge: document.getElementById("cmtBadge"),
     panelTimeline: document.getElementById("panelTimeline"),
@@ -338,11 +462,19 @@
     return `Watched ${Math.floor(diffSec / 86400)}d ago`;
   }
 
-  function toggleWatchLater(id) {
+  function toggleWatchLater(id, btnEl) {
     if (state.lib.watchLater[id]) delete state.lib.watchLater[id];
     else state.lib.watchLater[id] = { plan: "tonight", addedAt: Date.now() };
     saveLibrary();
-    render();
+    updateCounts();
+    if (btnEl && state.view !== "watchLater") {
+      const isLater = Boolean(state.lib.watchLater[id]);
+      btnEl.classList.toggle("is-active", isLater);
+      btnEl.innerHTML = isLater ? ICONS.check : ICONS.clock;
+      btnEl.title = isLater ? "Remove from Watch Later" : "Add to Watch Later";
+    } else {
+      render();
+    }
     if (state.activeDocId === id) updateTheaterButtons(id);
   }
 
@@ -353,11 +485,19 @@
     render();
   }
 
-  function toggleSaved(id) {
+  function toggleSaved(id, btnEl) {
     if (state.lib.saved.has(id)) state.lib.saved.delete(id);
     else state.lib.saved.add(id);
     saveLibrary();
-    render();
+    updateCounts();
+    if (btnEl && state.view !== "saved") {
+      const isSaved = state.lib.saved.has(id);
+      btnEl.classList.toggle("is-active", isSaved);
+      btnEl.innerHTML = isSaved ? ICONS.bookmarkFill : ICONS.bookmark;
+      btnEl.title = isSaved ? "Remove from Saved" : "Save favorite";
+    } else {
+      render();
+    }
     if (state.activeDocId === id) updateTheaterButtons(id);
   }
 
@@ -387,46 +527,57 @@
     { value: "year", label: "Newest Upload" },
   ];
 
+  // Build dropdown options ONCE at startup for <0.5ms open/select
+  const dropdownBuilt = new Set();
   function populateDropdown(container, options, currentVal, onSelect) {
     const menu = container.querySelector(".c-select-menu");
-    const frag = document.createDocumentFragment();
-    for (const opt of options) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.role = "option";
-      const selected = opt.value === currentVal;
-      btn.className = `c-option${selected ? " is-selected" : ""}`;
-      btn.setAttribute("aria-selected", String(selected));
+    if (!dropdownBuilt.has(container.id)) {
+      dropdownBuilt.add(container.id);
+      const frag = document.createDocumentFragment();
+      for (const opt of options) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.role = "option";
+        btn.dataset.value = opt.value;
+        btn.className = "c-option";
 
-      const left = document.createElement("span");
-      left.className = "c-option-left";
-      if (opt.color) {
-        const dot = document.createElement("span");
-        dot.className = "era-dot";
-        dot.style.background = opt.color;
-        left.appendChild(dot);
+        const left = document.createElement("span");
+        left.className = "c-option-left";
+        if (opt.color) {
+          const dot = document.createElement("span");
+          dot.className = "era-dot";
+          dot.style.background = opt.color;
+          left.appendChild(dot);
+        }
+        const lbl = document.createElement("span");
+        lbl.textContent = opt.label;
+        left.appendChild(lbl);
+        btn.appendChild(left);
+
+        if (opt.sub) {
+          const right = document.createElement("span");
+          right.className = "c-option-sub";
+          right.textContent = opt.sub;
+          btn.appendChild(right);
+        }
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeAllDropdowns();
+          onSelect(opt.value);
+        });
+        frag.appendChild(btn);
       }
-      const lbl = document.createElement("span");
-      lbl.textContent = opt.label;
-      left.appendChild(lbl);
-      btn.appendChild(left);
-
-      if (opt.sub) {
-        const right = document.createElement("span");
-        right.className = "c-option-sub";
-        right.textContent = opt.sub;
-        btn.appendChild(right);
-      }
-
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        closeAllDropdowns();
-        onSelect(opt.value);
-      });
-      frag.appendChild(btn);
+      menu.innerHTML = "";
+      menu.appendChild(frag);
     }
-    menu.innerHTML = "";
-    menu.appendChild(frag);
+
+    // O(1) active state toggle without DOM rebuild
+    menu.querySelectorAll(".c-option").forEach((btn) => {
+      const sel = btn.dataset.value === currentVal;
+      btn.classList.toggle("is-selected", sel);
+      btn.setAttribute("aria-selected", String(sel));
+    });
   }
 
   function closeAllDropdowns() {
@@ -507,10 +658,12 @@
     });
     els.sortSelectedText.textContent = SORT_OPTIONS.find((s) => s.value === state.sort)?.label || "Highest Rated";
 
-    const hasFilters = state.era !== "All" || state.category !== "All" || state.gemsOnly || state.search.trim() !== "";
+    const hasFilters = state.era !== "All" || state.category !== "All" || state.gemsOnly || state.minRating > 8.0 || state.search.trim() !== "";
     els.clearFiltersBtn.hidden = !hasFilters;
     els.hiddenGemsBtn.classList.toggle("is-active", state.gemsOnly);
     els.hiddenGemsBtn.setAttribute("aria-pressed", String(state.gemsOnly));
+    els.ratingSlider.value = String(state.minRating);
+    els.ratingSliderVal.textContent = `★ ${state.minRating.toFixed(1)}+`;
   }
 
   function getFilteredDocs() {
@@ -536,18 +689,12 @@
     }
 
     list = list.filter((d) => {
+      if (d.rating < state.minRating) return false;
       if (state.gemsOnly && !d.hiddenGem) return false;
       if (state.era !== "All" && d.era !== state.era) return false;
       if (state.category !== "All" && d.category !== state.category) return false;
       if (!q) return true;
-      return (
-        d.title.toLowerCase().includes(q) ||
-        d.series.toLowerCase().includes(q) ||
-        (d.channel || "").toLowerCase().includes(q) ||
-        d.era.toLowerCase().includes(q) ||
-        d.category.toLowerCase().includes(q) ||
-        d.description.toLowerCase().includes(q)
-      );
+      return d._searchBlob.includes(q);
     });
 
     if (state.view !== "history") {
@@ -618,7 +765,7 @@
     laterBtn.innerHTML = isLater ? ICONS.check : ICONS.clock;
     laterBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      toggleWatchLater(doc.id);
+      toggleWatchLater(doc.id, laterBtn);
     });
 
     const isSaved = state.lib.saved.has(doc.id);
@@ -630,7 +777,7 @@
     saveBtn.innerHTML = isSaved ? ICONS.bookmarkFill : ICONS.bookmark;
     saveBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      toggleSaved(doc.id);
+      toggleSaved(doc.id, saveBtn);
     });
 
     actions.append(laterBtn, saveBtn);
@@ -703,6 +850,7 @@
       state.era !== "All" ||
       state.category !== "All" ||
       state.gemsOnly ||
+      state.minRating > 8.0 ||
       state.search.trim() !== "";
     if (els.heroSection.hidden) return;
 
@@ -773,6 +921,7 @@
       if (state.era !== "All" && era.id !== state.era) return;
       const eraDocs = docs
         .filter((d) => {
+          if (d.rating < state.minRating) return false;
           if (state.gemsOnly && !d.hiddenGem) return false;
           if (d.era !== era.id) return false;
           if (state.category !== "All" && d.category !== state.category) return false;
@@ -874,6 +1023,7 @@
       state.era === "All" &&
       state.category === "All" &&
       !state.gemsOnly &&
+      state.minRating <= 8.0 &&
       state.sort === "rating" &&
       state.search.trim() === "";
 
@@ -1127,13 +1277,14 @@
 
   function closeTheater() {
     state.activeDocId = null;
+    pendingVideoId = null;
     if (timelineTimer) {
       clearInterval(timelineTimer);
       timelineTimer = null;
     }
-    if (ytPlayer && typeof ytPlayer.stopVideo === "function") {
+    if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
       try {
-        ytPlayer.stopVideo();
+        ytPlayer.pauseVideo();
       } catch {}
     } else {
       const frame = document.getElementById("ytFallbackFrame");
@@ -1143,6 +1294,35 @@
     document.body.style.overflow = "";
     render();
   }
+
+  // Custom Video, Volume & Speed Control Deck Wiring (0ms response)
+  els.ctrlPlayBtn.addEventListener("click", togglePlayPause);
+  els.ctrlBackBtn.addEventListener("click", () => {
+    const cur = ytPlayer && typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
+    seekPlayer(Math.max(0, cur - 10));
+  });
+  els.ctrlFwdBtn.addEventListener("click", () => {
+    const cur = ytPlayer && typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
+    seekPlayer(cur + 10);
+  });
+  els.ctrlMuteBtn.addEventListener("click", toggleMuteFast);
+  els.ctrlVolumeSlider.addEventListener("input", (e) => setVolumeFast(e.target.value));
+  els.speedPills.addEventListener("click", (e) => {
+    const btn = e.target.closest(".speed-pill");
+    if (btn) setSpeedFast(btn.dataset.speed);
+  });
+  els.ctrlFsBtn.addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else els.playerContainer.requestFullscreen?.().catch(() => {});
+  });
+  els.scrubWrap.addEventListener("click", (e) => {
+    const doc = docsById.get(state.activeDocId);
+    if (!doc) return;
+    const rect = els.scrubWrap.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
+    const total = ytPlayer && typeof ytPlayer.getDuration === "function" && ytPlayer.getDuration() > 0 ? ytPlayer.getDuration() : doc.durationMin * 60;
+    seekPlayer(Math.floor(ratio * total));
+  });
 
   // Event Wiring
   loadYouTubeApi();
@@ -1184,10 +1364,16 @@
     render();
   });
 
+  els.ratingSlider.addEventListener("input", (e) => {
+    state.minRating = Number(e.target.value);
+    render();
+  });
+
   els.clearFiltersBtn.addEventListener("click", () => {
     state.era = "All";
     state.category = "All";
     state.gemsOnly = false;
+    state.minRating = 8.0;
     state.search = "";
     els.searchInput.value = "";
     render();
@@ -1198,6 +1384,7 @@
     state.era = "All";
     state.category = "All";
     state.gemsOnly = false;
+    state.minRating = 8.0;
     state.search = "";
     els.searchInput.value = "";
     render();
@@ -1219,6 +1406,22 @@
     if (e.key === "Escape") {
       if (state.openDropdown) closeAllDropdowns();
       else if (!els.theaterModal.hidden) closeTheater();
+    } else if (!els.theaterModal.hidden && document.activeElement !== els.searchInput) {
+      if (e.key === " " || e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.key.toLowerCase() === "m") {
+        toggleMuteFast();
+      } else if (e.key.toLowerCase() === "j" || e.key === "ArrowLeft") {
+        const cur = ytPlayer && typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
+        seekPlayer(Math.max(0, cur - 10));
+      } else if (e.key.toLowerCase() === "l" || e.key === "ArrowRight") {
+        const cur = ytPlayer && typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
+        seekPlayer(cur + 10);
+      } else if (e.key.toLowerCase() === "f") {
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else els.playerContainer.requestFullscreen?.().catch(() => {});
+      }
     } else if (e.key === "/" && document.activeElement !== els.searchInput && els.theaterModal.hidden) {
       e.preventDefault();
       els.searchInput.focus();

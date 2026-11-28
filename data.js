@@ -300,6 +300,114 @@ window.HISTORY_PERIODS_EXTRA = {
   "sYmGNetu-UU": {
     "sort": 2008,
     "label": "2008\u20132020 \u00b7 Modern Finance"
+  },
+  "MucaZDoMzqg": {
+    "sort": -2000,
+    "label": "Ancient \u00b7 Origins & Megaliths"
+  },
+  "v-q0j8il3ZQ": {
+    "sort": 1970,
+    "label": "Cold War \u2013 Modern Era"
+  },
+  "zrq0wMoggI8": {
+    "sort": -2000,
+    "label": "Ancient \u00b7 Origins & Megaliths"
+  },
+  "RsJA-TKOQsY": {
+    "sort": 1970,
+    "label": "Cold War \u2013 Modern Era"
+  },
+  "zzo-6atVTZo": {
+    "sort": 1970,
+    "label": "Cold War \u2013 Modern Era"
+  },
+  "d7nOnLtqtrI": {
+    "sort": 1970,
+    "label": "Cold War \u2013 Modern Era"
+  },
+  "aRiiWSonP0s": {
+    "sort": 1970,
+    "label": "Cold War \u2013 Modern Era"
+  },
+  "O8hhwSn1iaU": {
+    "sort": 750,
+    "label": "750\u20131258 \u00b7 Islamic Golden Age"
+  },
+  "q05rMyTzMrM": {
+    "sort": 1970,
+    "label": "Cold War \u2013 Modern Era"
+  },
+  "i_G7pd5eHSo": {
+    "sort": 1970,
+    "label": "Cold War \u2013 Modern Era"
+  },
+  "1eWIe5M4FA4": {
+    "sort": 650,
+    "label": "500\u20131000 \u00b7 Early Medieval Art"
+  },
+  "bq1ja7i5WHA": {
+    "sort": 750,
+    "label": "750\u20131258 \u00b7 Islamic Golden Age"
+  },
+  "mxU0wAjm0D4": {
+    "sort": 1508,
+    "label": "1490\u20131520 \u00b7 High Renaissance"
+  },
+  "ViJtn2tlVl8": {
+    "sort": 1620,
+    "label": "1600\u20131750 \u00b7 Baroque Era"
+  },
+  "5z2yUX5xiq0": {
+    "sort": 1620,
+    "label": "1600\u20131750 \u00b7 Baroque Era"
+  },
+  "RMWAKJerd7Q": {
+    "sort": 1508,
+    "label": "1490\u20131520 \u00b7 High Renaissance"
+  },
+  "G2XWeZ5r6wQ": {
+    "sort": 1508,
+    "label": "1490\u20131520 \u00b7 High Renaissance"
+  },
+  "55Jas5HrzcQ": {
+    "sort": 1969,
+    "label": "1961\u20131972 \u00b7 Apollo & Space Race"
+  },
+  "WoJcvjhbJ70": {
+    "sort": 1969,
+    "label": "1961\u20131972 \u00b7 Apollo & Space Race"
+  },
+  "-idr3GEYf1Q": {
+    "sort": 1969,
+    "label": "1961\u20131972 \u00b7 Apollo & Space Race"
+  },
+  "zToQmwQct0s": {
+    "sort": 1969,
+    "label": "1961\u20131972 \u00b7 Apollo & Space Race"
+  },
+  "f5Z-1DfEtAM": {
+    "sort": 1986,
+    "label": "1986 \u00b7 Chernobyl Disaster"
+  },
+  "o-x2FMk-zms": {
+    "sort": 1914,
+    "label": "1914\u20131917 \u00b7 Endurance Expedition"
+  },
+  "7MHT5xTkL2g": {
+    "sort": 1918,
+    "label": "1918\u20131919 \u00b7 Spanish Flu Pandemic"
+  },
+  "riWwRRrdsoM": {
+    "sort": 1912,
+    "label": "April 1912 \u00b7 RMS Titanic"
+  },
+  "ZBQT7tqwAY4": {
+    "sort": 1912,
+    "label": "April 1912 \u00b7 RMS Titanic"
+  },
+  "_JcioXIxmxU": {
+    "sort": 1912,
+    "label": "April 1912 \u00b7 RMS Titanic"
   }
 };
 
@@ -647,6 +755,60 @@ window.HISTORY_DOCS = [
     "embedUrl": "https://www.youtube.com/embed/1y1jGZnzB7U?autoplay=1&rel=0&playsinline=1",
     "thumbnail": "https://i.ytimg.com/vi/1y1jGZnzB7U/maxresdefault.jpg",
     "fallbackThumbnail": "https://i.ytimg.com/vi/1y1jGZnzB7U/hqdefault.jpg"
+  },
+  {
+    "id": "55Jas5HrzcQ",
+    "title": "Apollo Program: The Complete Story",
+    "episodeTag": "54m",
+    "series": "Epic History",
+    "channel": "Epic History",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Exploration & Space",
+    "rating": 9.3,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 9.4,
+      "storytelling": 9.3,
+      "production": 9.2,
+      "rewatch": 9.3
+    },
+    "ratingReason": "High-craft Epic History feature (9.3/10) unpacking Apollo Program: The Complete Story in exploration & space.",
+    "durationMin": 54,
+    "views": 3522982,
+    "year": 2021,
+    "description": "A 54-minute exploration & space documentary from Epic History examining Apollo Program: The Complete Story.",
+    "url": "https://www.youtube.com/watch?v=55Jas5HrzcQ",
+    "embedUrl": "https://www.youtube.com/embed/55Jas5HrzcQ?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/55Jas5HrzcQ/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/55Jas5HrzcQ/hqdefault.jpg"
+  },
+  {
+    "id": "O8hhwSn1iaU",
+    "title": "The Abbasids: Islam's Golden Age (All Parts)",
+    "episodeTag": "47m",
+    "series": "Epic History",
+    "channel": "Epic History",
+    "era": "Medieval & Renaissance",
+    "eraOrder": 3,
+    "category": "Philosophy, Religion & Myth",
+    "rating": 9.3,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 9.4,
+      "storytelling": 9.3,
+      "production": 9.2,
+      "rewatch": 9.3
+    },
+    "ratingReason": "High-craft Epic History feature (9.3/10) unpacking The Abbasids: Islam's Golden Age (All Parts) in philosophy, religion & myth.",
+    "durationMin": 47,
+    "views": 3491864,
+    "year": 2023,
+    "description": "A 47-minute philosophy, religion & myth documentary from Epic History examining The Abbasids: Islam's Golden Age (All Parts).",
+    "url": "https://www.youtube.com/watch?v=O8hhwSn1iaU",
+    "embedUrl": "https://www.youtube.com/embed/O8hhwSn1iaU?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/O8hhwSn1iaU/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/O8hhwSn1iaU/hqdefault.jpg"
   },
   {
     "id": "Wyip07JxiT4",
@@ -1506,6 +1668,33 @@ window.HISTORY_DOCS = [
     "fallbackThumbnail": "https://i.ytimg.com/vi/hNbuF1NWXKo/hqdefault.jpg"
   },
   {
+    "id": "1eWIe5M4FA4",
+    "title": "Waldemar Looks At The Dark Ages In A New Light | Age Of Light: Full Series",
+    "episodeTag": "238m",
+    "series": "Perspective",
+    "channel": "Perspective",
+    "era": "Medieval & Renaissance",
+    "eraOrder": 3,
+    "category": "Art, Architecture & Culture",
+    "rating": 9.0,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 9.1,
+      "storytelling": 9.0,
+      "production": 8.9,
+      "rewatch": 9.0
+    },
+    "ratingReason": "High-craft Perspective feature (9.0/10) unpacking Waldemar Looks At The Dark Ages In A New Light | Age Of Light: Full Series in art, architecture & culture.",
+    "durationMin": 238,
+    "views": 5238928,
+    "year": 2022,
+    "description": "A 238-minute art, architecture & culture documentary from Perspective examining Waldemar Looks At The Dark Ages In A New Light | Age Of Light: Full Series.",
+    "url": "https://www.youtube.com/watch?v=1eWIe5M4FA4",
+    "embedUrl": "https://www.youtube.com/embed/1eWIe5M4FA4?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/1eWIe5M4FA4/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/1eWIe5M4FA4/hqdefault.jpg"
+  },
+  {
     "id": "COC1CZlXWCc",
     "title": "Dogfights: US Hellcat vs. Japanese Zero in WWII",
     "episodeTag": "S1 \u00b7 E6",
@@ -1666,6 +1855,141 @@ window.HISTORY_DOCS = [
     "fallbackThumbnail": "https://i.ytimg.com/vi/xwGJYIWhZDM/hqdefault.jpg"
   },
   {
+    "id": "f5Z-1DfEtAM",
+    "title": "What Happened at Chernobyl: 40 years on - BBC World Service Documentaries",
+    "episodeTag": "30m",
+    "series": "BBC World Service",
+    "channel": "BBC World Service",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Medicine & Disasters",
+    "rating": 9.0,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 9.1,
+      "storytelling": 9.0,
+      "production": 8.9,
+      "rewatch": 9.0
+    },
+    "ratingReason": "Standout 30-minute hidden gem from BBC World Service exploring medicine & disasters.",
+    "durationMin": 30,
+    "views": 1194477,
+    "year": 2026,
+    "description": "A 30-minute medicine & disasters documentary from BBC World Service examining What Happened at Chernobyl: 40 years on - BBC World Service Documentaries.",
+    "url": "https://www.youtube.com/watch?v=f5Z-1DfEtAM",
+    "embedUrl": "https://www.youtube.com/embed/f5Z-1DfEtAM?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/f5Z-1DfEtAM/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/f5Z-1DfEtAM/hqdefault.jpg"
+  },
+  {
+    "id": "-idr3GEYf1Q",
+    "title": "Moon Landing Declassified (Full Episode) | Undercover History Updates | National Geographic",
+    "episodeTag": "44m",
+    "series": "National Geographic",
+    "channel": "National Geographic",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Exploration & Space",
+    "rating": 9.0,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 9.1,
+      "storytelling": 9.0,
+      "production": 8.9,
+      "rewatch": 9.0
+    },
+    "ratingReason": "Standout 44-minute hidden gem from National Geographic exploring exploration & space.",
+    "durationMin": 44,
+    "views": 1127511,
+    "year": 2025,
+    "description": "A 44-minute exploration & space documentary from National Geographic examining Moon Landing Declassified (Full Episode) | Undercover History Updates | National Geographic.",
+    "url": "https://www.youtube.com/watch?v=-idr3GEYf1Q",
+    "embedUrl": "https://www.youtube.com/embed/-idr3GEYf1Q?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/-idr3GEYf1Q/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/-idr3GEYf1Q/hqdefault.jpg"
+  },
+  {
+    "id": "MucaZDoMzqg",
+    "title": "The Ancient Origins of the Chinese People | Story of China w/ Michael Wood",
+    "episodeTag": "55m",
+    "series": "PBS",
+    "channel": "PBS",
+    "era": "Ancient Civilizations",
+    "eraOrder": 2,
+    "category": "Philosophy, Religion & Myth",
+    "rating": 9.0,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 9.1,
+      "storytelling": 9.0,
+      "production": 8.9,
+      "rewatch": 9.0
+    },
+    "ratingReason": "Standout 55-minute hidden gem from PBS exploring philosophy, religion & myth.",
+    "durationMin": 55,
+    "views": 1047190,
+    "year": 2024,
+    "description": "A 55-minute philosophy, religion & myth documentary from PBS examining The Ancient Origins of the Chinese People | Story of China w/ Michael Wood.",
+    "url": "https://www.youtube.com/watch?v=MucaZDoMzqg",
+    "embedUrl": "https://www.youtube.com/embed/MucaZDoMzqg?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/MucaZDoMzqg/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/MucaZDoMzqg/hqdefault.jpg"
+  },
+  {
+    "id": "7MHT5xTkL2g",
+    "title": "The 1918 Spanish Flu\u2014A Conspiracy of Silence | Part 1 of 3",
+    "episodeTag": "28m",
+    "series": "The Great Courses",
+    "channel": "The Great Courses",
+    "era": "World Wars (1914\u20131945)",
+    "eraOrder": 6,
+    "category": "Medicine & Disasters",
+    "rating": 9.0,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 9.1,
+      "storytelling": 9.0,
+      "production": 8.9,
+      "rewatch": 9.0
+    },
+    "ratingReason": "Standout 28-minute hidden gem from The Great Courses exploring medicine & disasters.",
+    "durationMin": 28,
+    "views": 888164,
+    "year": 2020,
+    "description": "A 28-minute medicine & disasters documentary from The Great Courses examining The 1918 Spanish Flu\u2014A Conspiracy of Silence | Part 1 of 3.",
+    "url": "https://www.youtube.com/watch?v=7MHT5xTkL2g",
+    "embedUrl": "https://www.youtube.com/embed/7MHT5xTkL2g?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/7MHT5xTkL2g/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/7MHT5xTkL2g/hqdefault.jpg"
+  },
+  {
+    "id": "zToQmwQct0s",
+    "title": "Apollo 11: Experience the Moon Landing in Real Time",
+    "episodeTag": "114m",
+    "series": "American Experience | PBS",
+    "channel": "American Experience | PBS",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Exploration & Space",
+    "rating": 9.0,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 9.1,
+      "storytelling": 9.0,
+      "production": 8.9,
+      "rewatch": 9.0
+    },
+    "ratingReason": "Standout 114-minute hidden gem from American Experience | PBS exploring exploration & space.",
+    "durationMin": 114,
+    "views": 260925,
+    "year": 2026,
+    "description": "A 114-minute exploration & space documentary from American Experience | PBS examining Apollo 11: Experience the Moon Landing in Real Time.",
+    "url": "https://www.youtube.com/watch?v=zToQmwQct0s",
+    "embedUrl": "https://www.youtube.com/embed/zToQmwQct0s?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/zToQmwQct0s/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/zToQmwQct0s/hqdefault.jpg"
+  },
+  {
     "id": "eW8jnl3vXjM",
     "title": "How Humans Survived Extinction",
     "episodeTag": "S1 \u00b7 E1",
@@ -1717,6 +2041,60 @@ window.HISTORY_DOCS = [
     "embedUrl": "https://www.youtube.com/embed/NGsUFvwgvCo?autoplay=1&rel=0&playsinline=1",
     "thumbnail": "https://i.ytimg.com/vi/NGsUFvwgvCo/maxresdefault.jpg",
     "fallbackThumbnail": "https://i.ytimg.com/vi/NGsUFvwgvCo/hqdefault.jpg"
+  },
+  {
+    "id": "aRiiWSonP0s",
+    "title": "Mobsters: Tommy Lucchese and The Mafia - Full Episode (S1, E19) | A&E",
+    "episodeTag": "45m",
+    "series": "A&E",
+    "channel": "A&E",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Espionage & Intelligence",
+    "rating": 8.9,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 9.0,
+      "storytelling": 8.9,
+      "production": 8.8,
+      "rewatch": 8.9
+    },
+    "ratingReason": "High-craft A&E feature (8.9/10) unpacking Mobsters: Tommy Lucchese and The Mafia - Full Episode (S1, E19) | A&E in espionage & intelligence.",
+    "durationMin": 45,
+    "views": 5476469,
+    "year": 2020,
+    "description": "A 45-minute espionage & intelligence documentary from A&E examining Mobsters: Tommy Lucchese and The Mafia - Full Episode (S1, E19) | A&E.",
+    "url": "https://www.youtube.com/watch?v=aRiiWSonP0s",
+    "embedUrl": "https://www.youtube.com/embed/aRiiWSonP0s?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/aRiiWSonP0s/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/aRiiWSonP0s/hqdefault.jpg"
+  },
+  {
+    "id": "WoJcvjhbJ70",
+    "title": "Space Race to the Moon",
+    "episodeTag": "85m",
+    "series": "Free Documentary",
+    "channel": "Free Documentary",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Exploration & Space",
+    "rating": 8.9,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 9.0,
+      "storytelling": 8.9,
+      "production": 8.8,
+      "rewatch": 8.9
+    },
+    "ratingReason": "High-craft Free Documentary feature (8.9/10) unpacking Space Race to the Moon in exploration & space.",
+    "durationMin": 85,
+    "views": 3783447,
+    "year": 2020,
+    "description": "A 85-minute exploration & space documentary from Free Documentary examining Space Race to the Moon.",
+    "url": "https://www.youtube.com/watch?v=WoJcvjhbJ70",
+    "embedUrl": "https://www.youtube.com/embed/WoJcvjhbJ70?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/WoJcvjhbJ70/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/WoJcvjhbJ70/hqdefault.jpg"
   },
   {
     "id": "gzse_FxSmqU",
@@ -1799,6 +2177,87 @@ window.HISTORY_DOCS = [
     "fallbackThumbnail": "https://i.ytimg.com/vi/J5rxaBv9_IU/hqdefault.jpg"
   },
   {
+    "id": "ViJtn2tlVl8",
+    "title": "Waldemar Uncovers The Baroque Tradition | From St. Peters To St. Pauls: Full Series",
+    "episodeTag": "177m",
+    "series": "Perspective",
+    "channel": "Perspective",
+    "era": "Early Modern & Revolutions",
+    "eraOrder": 4,
+    "category": "Art, Architecture & Culture",
+    "rating": 8.9,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 9.0,
+      "storytelling": 8.9,
+      "production": 8.8,
+      "rewatch": 8.9
+    },
+    "ratingReason": "High-craft Perspective feature (8.9/10) unpacking Waldemar Uncovers The Baroque Tradition | From St. Peters To St. Pauls: Full Series in art, architecture & culture.",
+    "durationMin": 177,
+    "views": 2323062,
+    "year": 2022,
+    "description": "A 177-minute art, architecture & culture documentary from Perspective examining Waldemar Uncovers The Baroque Tradition | From St. Peters To St. Pauls: Full Series.",
+    "url": "https://www.youtube.com/watch?v=ViJtn2tlVl8",
+    "embedUrl": "https://www.youtube.com/embed/ViJtn2tlVl8?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/ViJtn2tlVl8/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/ViJtn2tlVl8/hqdefault.jpg"
+  },
+  {
+    "id": "mxU0wAjm0D4",
+    "title": "The Great Myths Of The Renaissance (Waldemar Januszczak Documentary)",
+    "episodeTag": "60m",
+    "series": "Perspective",
+    "channel": "Perspective",
+    "era": "Medieval & Renaissance",
+    "eraOrder": 3,
+    "category": "Art, Architecture & Culture",
+    "rating": 8.9,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 9.0,
+      "storytelling": 8.9,
+      "production": 8.8,
+      "rewatch": 8.9
+    },
+    "ratingReason": "High-craft Perspective feature (8.9/10) unpacking The Great Myths Of The Renaissance (Waldemar Januszczak Documentary) in art, architecture & culture.",
+    "durationMin": 60,
+    "views": 1598734,
+    "year": 2020,
+    "description": "A 60-minute art, architecture & culture documentary from Perspective examining The Great Myths Of The Renaissance (Waldemar Januszczak Documentary).",
+    "url": "https://www.youtube.com/watch?v=mxU0wAjm0D4",
+    "embedUrl": "https://www.youtube.com/embed/mxU0wAjm0D4?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/mxU0wAjm0D4/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/mxU0wAjm0D4/hqdefault.jpg"
+  },
+  {
+    "id": "RMWAKJerd7Q",
+    "title": "The Untold Darkness Of The Renaissance (Waldemar Januszczak Documentary)",
+    "episodeTag": "59m",
+    "series": "Perspective",
+    "channel": "Perspective",
+    "era": "Medieval & Renaissance",
+    "eraOrder": 3,
+    "category": "Art, Architecture & Culture",
+    "rating": 8.9,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 9.0,
+      "storytelling": 8.9,
+      "production": 8.8,
+      "rewatch": 8.9
+    },
+    "ratingReason": "High-craft Perspective feature (8.9/10) unpacking The Untold Darkness Of The Renaissance (Waldemar Januszczak Documentary) in art, architecture & culture.",
+    "durationMin": 59,
+    "views": 1534741,
+    "year": 2020,
+    "description": "A 59-minute art, architecture & culture documentary from Perspective examining The Untold Darkness Of The Renaissance (Waldemar Januszczak Documentary).",
+    "url": "https://www.youtube.com/watch?v=RMWAKJerd7Q",
+    "embedUrl": "https://www.youtube.com/embed/RMWAKJerd7Q?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/RMWAKJerd7Q/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/RMWAKJerd7Q/hqdefault.jpg"
+  },
+  {
     "id": "gyQqodlfLiA",
     "title": "Stone Age Temple Mystery",
     "episodeTag": "54m",
@@ -1824,6 +2283,33 @@ window.HISTORY_DOCS = [
     "embedUrl": "https://www.youtube.com/embed/gyQqodlfLiA?autoplay=1&rel=0&playsinline=1",
     "thumbnail": "https://i.ytimg.com/vi/gyQqodlfLiA/maxresdefault.jpg",
     "fallbackThumbnail": "https://i.ytimg.com/vi/gyQqodlfLiA/hqdefault.jpg"
+  },
+  {
+    "id": "5z2yUX5xiq0",
+    "title": "The Italian Origins Of The Baroque Art Movement (Waldemar Januszczak) | Ep 1",
+    "episodeTag": "59m",
+    "series": "Perspective",
+    "channel": "Perspective",
+    "era": "Early Modern & Revolutions",
+    "eraOrder": 4,
+    "category": "Art, Architecture & Culture",
+    "rating": 8.9,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 9.0,
+      "storytelling": 8.9,
+      "production": 8.8,
+      "rewatch": 8.9
+    },
+    "ratingReason": "Standout 59-minute hidden gem from Perspective exploring art, architecture & culture.",
+    "durationMin": 59,
+    "views": 1125892,
+    "year": 2020,
+    "description": "A 59-minute art, architecture & culture documentary from Perspective examining The Italian Origins Of The Baroque Art Movement (Waldemar Januszczak) | Ep 1.",
+    "url": "https://www.youtube.com/watch?v=5z2yUX5xiq0",
+    "embedUrl": "https://www.youtube.com/embed/5z2yUX5xiq0?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/5z2yUX5xiq0/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/5z2yUX5xiq0/hqdefault.jpg"
   },
   {
     "id": "tlLVJFd_5pY",
@@ -2092,6 +2578,60 @@ window.HISTORY_DOCS = [
     "fallbackThumbnail": "https://i.ytimg.com/vi/uVEaDUoforU/hqdefault.jpg"
   },
   {
+    "id": "v-q0j8il3ZQ",
+    "title": "The Men Who Ruled New York\u2019s Mafia | American Godfathers: The Five Families",
+    "episodeTag": "54m",
+    "series": "HISTORY",
+    "channel": "HISTORY",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Espionage & Intelligence",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft HISTORY feature (8.8/10) unpacking The Men Who Ruled New York\u2019s Mafia | American Godfathers: The Five Families in espionage & intelligence.",
+    "durationMin": 54,
+    "views": 2868394,
+    "year": 2026,
+    "description": "A 54-minute espionage & intelligence documentary from HISTORY examining The Men Who Ruled New York\u2019s Mafia | American Godfathers: The Five Families.",
+    "url": "https://www.youtube.com/watch?v=v-q0j8il3ZQ",
+    "embedUrl": "https://www.youtube.com/embed/v-q0j8il3ZQ?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/v-q0j8il3ZQ/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/v-q0j8il3ZQ/hqdefault.jpg"
+  },
+  {
+    "id": "q05rMyTzMrM",
+    "title": "How The CIA And KGB Fought Over Berlin | Battleground: Berlin | Timeline",
+    "episodeTag": "52m",
+    "series": "Timeline",
+    "channel": "Timeline",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Espionage & Intelligence",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft Timeline feature (8.8/10) unpacking How The CIA And KGB Fought Over Berlin | Battleground: Berlin | Timeline in espionage & intelligence.",
+    "durationMin": 52,
+    "views": 2780474,
+    "year": 2018,
+    "description": "A 52-minute espionage & intelligence documentary from Timeline examining How The CIA And KGB Fought Over Berlin | Battleground: Berlin | Timeline.",
+    "url": "https://www.youtube.com/watch?v=q05rMyTzMrM",
+    "embedUrl": "https://www.youtube.com/embed/q05rMyTzMrM?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/q05rMyTzMrM/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/q05rMyTzMrM/hqdefault.jpg"
+  },
+  {
     "id": "nE65Y8-CvQs",
     "title": "Engineering an Empire: The Maya",
     "episodeTag": "S1 \u00b7 E5",
@@ -2118,6 +2658,168 @@ window.HISTORY_DOCS = [
     "fallbackThumbnail": "https://i.ytimg.com/vi/nE65Y8-CvQs/hqdefault.jpg"
   },
   {
+    "id": "ZBQT7tqwAY4",
+    "title": "Lost Worlds: Inside the \"Unsinkable\" Titanic (S2, E7)",
+    "episodeTag": "43m",
+    "series": "HISTORY",
+    "channel": "HISTORY",
+    "era": "19th Century & Industry",
+    "eraOrder": 5,
+    "category": "Medicine & Disasters",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft HISTORY feature (8.8/10) unpacking Lost Worlds: Inside the \"Unsinkable\" Titanic (S2, E7) in medicine & disasters.",
+    "durationMin": 43,
+    "views": 2589864,
+    "year": 2020,
+    "description": "A 43-minute medicine & disasters documentary from HISTORY examining Lost Worlds: Inside the \"Unsinkable\" Titanic (S2, E7).",
+    "url": "https://www.youtube.com/watch?v=ZBQT7tqwAY4",
+    "embedUrl": "https://www.youtube.com/embed/ZBQT7tqwAY4?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/ZBQT7tqwAY4/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/ZBQT7tqwAY4/hqdefault.jpg"
+  },
+  {
+    "id": "zrq0wMoggI8",
+    "title": "3+ Hours Of Lost Civilizations And Ancient Megapolis Facts",
+    "episodeTag": "210m",
+    "series": "Timeline",
+    "channel": "Timeline",
+    "era": "Ancient Civilizations",
+    "eraOrder": 2,
+    "category": "Philosophy, Religion & Myth",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft Timeline feature (8.8/10) unpacking 3+ Hours Of Lost Civilizations And Ancient Megapolis Facts in philosophy, religion & myth.",
+    "durationMin": 210,
+    "views": 2433113,
+    "year": 2024,
+    "description": "A 210-minute philosophy, religion & myth documentary from Timeline examining 3+ Hours Of Lost Civilizations And Ancient Megapolis Facts.",
+    "url": "https://www.youtube.com/watch?v=zrq0wMoggI8",
+    "embedUrl": "https://www.youtube.com/embed/zrq0wMoggI8?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/zrq0wMoggI8/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/zrq0wMoggI8/hqdefault.jpg"
+  },
+  {
+    "id": "RsJA-TKOQsY",
+    "title": "The Silent Front: Spies and Secrets of the Cold War | Extra Long Documentary",
+    "episodeTag": "155m",
+    "series": "Get.factual",
+    "channel": "Get.factual",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Espionage & Intelligence",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft Get.factual feature (8.8/10) unpacking The Silent Front: Spies and Secrets of the Cold War | Extra Long Documentary in espionage & intelligence.",
+    "durationMin": 155,
+    "views": 2235791,
+    "year": 2023,
+    "description": "A 155-minute espionage & intelligence documentary from Get.factual examining The Silent Front: Spies and Secrets of the Cold War | Extra Long Documentary.",
+    "url": "https://www.youtube.com/watch?v=RsJA-TKOQsY",
+    "embedUrl": "https://www.youtube.com/embed/RsJA-TKOQsY?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/RsJA-TKOQsY/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/RsJA-TKOQsY/hqdefault.jpg"
+  },
+  {
+    "id": "zzo-6atVTZo",
+    "title": "The Ultimate Spy Documentary: Spies of War, Rewriting History | Extra Long Documentary",
+    "episodeTag": "196m",
+    "series": "Get.factual",
+    "channel": "Get.factual",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Espionage & Intelligence",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft Get.factual feature (8.8/10) unpacking The Ultimate Spy Documentary: Spies of War, Rewriting History | Extra Long Documentary in espionage & intelligence.",
+    "durationMin": 196,
+    "views": 1961675,
+    "year": 2024,
+    "description": "A 196-minute espionage & intelligence documentary from Get.factual examining The Ultimate Spy Documentary: Spies of War, Rewriting History | Extra Long Documentary.",
+    "url": "https://www.youtube.com/watch?v=zzo-6atVTZo",
+    "embedUrl": "https://www.youtube.com/embed/zzo-6atVTZo?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/zzo-6atVTZo/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/zzo-6atVTZo/hqdefault.jpg"
+  },
+  {
+    "id": "i_G7pd5eHSo",
+    "title": "The ENTIRE History of China | Ancient to Modern (4K Documentary)",
+    "episodeTag": "171m",
+    "series": "Beginning To Now",
+    "channel": "Beginning To Now",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Philosophy, Religion & Myth",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft Beginning To Now feature (8.8/10) unpacking The ENTIRE History of China | Ancient to Modern (4K Documentary) in philosophy, religion & myth.",
+    "durationMin": 171,
+    "views": 1916681,
+    "year": 2025,
+    "description": "A 171-minute philosophy, religion & myth documentary from Beginning To Now examining The ENTIRE History of China | Ancient to Modern (4K Documentary).",
+    "url": "https://www.youtube.com/watch?v=i_G7pd5eHSo",
+    "embedUrl": "https://www.youtube.com/embed/i_G7pd5eHSo?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/i_G7pd5eHSo/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/i_G7pd5eHSo/hqdefault.jpg"
+  },
+  {
+    "id": "riWwRRrdsoM",
+    "title": "Fatal Mistakes Behind the Titanic Disaster | History's Greatest Mysteries (S1, E2)",
+    "episodeTag": "83m",
+    "series": "HISTORY",
+    "channel": "HISTORY",
+    "era": "19th Century & Industry",
+    "eraOrder": 5,
+    "category": "Medicine & Disasters",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft HISTORY feature (8.8/10) unpacking Fatal Mistakes Behind the Titanic Disaster | History's Greatest Mysteries (S1, E2) in medicine & disasters.",
+    "durationMin": 83,
+    "views": 1712805,
+    "year": 2025,
+    "description": "A 83-minute medicine & disasters documentary from HISTORY examining Fatal Mistakes Behind the Titanic Disaster | History's Greatest Mysteries (S1, E2).",
+    "url": "https://www.youtube.com/watch?v=riWwRRrdsoM",
+    "embedUrl": "https://www.youtube.com/embed/riWwRRrdsoM?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/riWwRRrdsoM/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/riWwRRrdsoM/hqdefault.jpg"
+  },
+  {
     "id": "SOZadUVU2BY",
     "title": "Black Plague: History's Worst Biological Disaster",
     "episodeTag": "S1 \u00b7 E5",
@@ -2142,6 +2844,33 @@ window.HISTORY_DOCS = [
     "embedUrl": "https://www.youtube.com/embed/SOZadUVU2BY?autoplay=1&rel=0&playsinline=1",
     "thumbnail": "https://i.ytimg.com/vi/SOZadUVU2BY/maxresdefault.jpg",
     "fallbackThumbnail": "https://i.ytimg.com/vi/SOZadUVU2BY/hqdefault.jpg"
+  },
+  {
+    "id": "G2XWeZ5r6wQ",
+    "title": "The Sistine Chapel Explained (Full 3D Virtual Tour)",
+    "episodeTag": "48m",
+    "series": "Manuel Bravo",
+    "channel": "Manuel Bravo",
+    "era": "Medieval & Renaissance",
+    "eraOrder": 3,
+    "category": "Art, Architecture & Culture",
+    "rating": 8.8,
+    "hiddenGem": false,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "High-craft Manuel Bravo feature (8.8/10) unpacking The Sistine Chapel Explained (Full 3D Virtual Tour) in art, architecture & culture.",
+    "durationMin": 48,
+    "views": 1638852,
+    "year": 2025,
+    "description": "A 48-minute art, architecture & culture documentary from Manuel Bravo examining The Sistine Chapel Explained (Full 3D Virtual Tour).",
+    "url": "https://www.youtube.com/watch?v=G2XWeZ5r6wQ",
+    "embedUrl": "https://www.youtube.com/embed/G2XWeZ5r6wQ?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/G2XWeZ5r6wQ/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/G2XWeZ5r6wQ/hqdefault.jpg"
   },
   {
     "id": "6VM46P7skNQ",
@@ -2196,6 +2925,33 @@ window.HISTORY_DOCS = [
     "fallbackThumbnail": "https://i.ytimg.com/vi/w07LG-WjKJ4/hqdefault.jpg"
   },
   {
+    "id": "d7nOnLtqtrI",
+    "title": "CIA Secret Wars: The Age of Undercover Operations\u00a0| FULL DOC | PURE DECLASSIFIED",
+    "episodeTag": "52m",
+    "series": "Pure Declassified",
+    "channel": "Pure Declassified",
+    "era": "Cold War & Modern",
+    "eraOrder": 7,
+    "category": "Espionage & Intelligence",
+    "rating": 8.8,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "Standout 52-minute hidden gem from Pure Declassified exploring espionage & intelligence.",
+    "durationMin": 52,
+    "views": 1348160,
+    "year": 2026,
+    "description": "A 52-minute espionage & intelligence documentary from Pure Declassified examining CIA Secret Wars: The Age of Undercover Operations\u00a0| FULL DOC | PURE DECLASSIFIED.",
+    "url": "https://www.youtube.com/watch?v=d7nOnLtqtrI",
+    "embedUrl": "https://www.youtube.com/embed/d7nOnLtqtrI?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/d7nOnLtqtrI/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/d7nOnLtqtrI/hqdefault.jpg"
+  },
+  {
     "id": "IW7peTzDhIw",
     "title": "Civil War Combat: Brutal Defense of Little Round Top",
     "episodeTag": "S1 \u00b7 E4",
@@ -2220,6 +2976,60 @@ window.HISTORY_DOCS = [
     "embedUrl": "https://www.youtube.com/embed/IW7peTzDhIw?autoplay=1&rel=0&playsinline=1",
     "thumbnail": "https://i.ytimg.com/vi/IW7peTzDhIw/maxresdefault.jpg",
     "fallbackThumbnail": "https://i.ytimg.com/vi/IW7peTzDhIw/hqdefault.jpg"
+  },
+  {
+    "id": "_JcioXIxmxU",
+    "title": "Sinking of the Titanic: Minute by Minute | Full Film",
+    "episodeTag": "44m",
+    "series": "DocuReal",
+    "channel": "DocuReal",
+    "era": "19th Century & Industry",
+    "eraOrder": 5,
+    "category": "Medicine & Disasters",
+    "rating": 8.8,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "Standout 44-minute hidden gem from DocuReal exploring medicine & disasters.",
+    "durationMin": 44,
+    "views": 567572,
+    "year": 2025,
+    "description": "A 44-minute medicine & disasters documentary from DocuReal examining Sinking of the Titanic: Minute by Minute | Full Film.",
+    "url": "https://www.youtube.com/watch?v=_JcioXIxmxU",
+    "embedUrl": "https://www.youtube.com/embed/_JcioXIxmxU?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/_JcioXIxmxU/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/_JcioXIxmxU/hqdefault.jpg"
+  },
+  {
+    "id": "o-x2FMk-zms",
+    "title": "Shackleton - The Great Explorer and Survivor Documentary",
+    "episodeTag": "62m",
+    "series": "The People Profiles",
+    "channel": "The People Profiles",
+    "era": "19th Century & Industry",
+    "eraOrder": 5,
+    "category": "Exploration & Space",
+    "rating": 8.8,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "Standout 62-minute hidden gem from The People Profiles exploring exploration & space.",
+    "durationMin": 62,
+    "views": 506267,
+    "year": 2022,
+    "description": "A 62-minute exploration & space documentary from The People Profiles examining Shackleton - The Great Explorer and Survivor Documentary.",
+    "url": "https://www.youtube.com/watch?v=o-x2FMk-zms",
+    "embedUrl": "https://www.youtube.com/embed/o-x2FMk-zms?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/o-x2FMk-zms/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/o-x2FMk-zms/hqdefault.jpg"
   },
   {
     "id": "m57PbpB8FkU",
@@ -2274,6 +3084,33 @@ window.HISTORY_DOCS = [
     "embedUrl": "https://www.youtube.com/embed/ikP6clhPmLc?autoplay=1&rel=0&playsinline=1",
     "thumbnail": "https://i.ytimg.com/vi/ikP6clhPmLc/maxresdefault.jpg",
     "fallbackThumbnail": "https://i.ytimg.com/vi/ikP6clhPmLc/hqdefault.jpg"
+  },
+  {
+    "id": "bq1ja7i5WHA",
+    "title": "The Rise of Islam (Documentary)",
+    "episodeTag": "158m",
+    "series": "The Entire History",
+    "channel": "The Entire History",
+    "era": "Medieval & Renaissance",
+    "eraOrder": 3,
+    "category": "Philosophy, Religion & Myth",
+    "rating": 8.8,
+    "hiddenGem": true,
+    "scores": {
+      "depth": 8.9,
+      "storytelling": 8.8,
+      "production": 8.7,
+      "rewatch": 8.8
+    },
+    "ratingReason": "Standout 158-minute hidden gem from The Entire History exploring philosophy, religion & myth.",
+    "durationMin": 158,
+    "views": 355474,
+    "year": 2026,
+    "description": "A 158-minute philosophy, religion & myth documentary from The Entire History examining The Rise of Islam (Documentary).",
+    "url": "https://www.youtube.com/watch?v=bq1ja7i5WHA",
+    "embedUrl": "https://www.youtube.com/embed/bq1ja7i5WHA?autoplay=1&rel=0&playsinline=1",
+    "thumbnail": "https://i.ytimg.com/vi/bq1ja7i5WHA/maxresdefault.jpg",
+    "fallbackThumbnail": "https://i.ytimg.com/vi/bq1ja7i5WHA/hqdefault.jpg"
   },
   {
     "id": "DGtE0IAWyss",
