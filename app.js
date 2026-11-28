@@ -35,6 +35,7 @@
   };
 
   const DOC_PERIODS = {
+    ...(window.HISTORY_PERIODS_EXTRA || {}),
     IkHXVaWBYEU: { sort: -100000, label: "Deep Earth · Volcanoes" },
     eW8jnl3vXjM: { sort: -50000, label: "c. 70,000 BCE · Paleolithic" },
     vXJc_Y3Mf5w: { sort: -10000, label: "c. 10,000 BCE · Neolithic" },
@@ -104,6 +105,7 @@
     category: "All",
     sort: "rating",
     search: "",
+    gemsOnly: false,
     schedFilter: "all",
     activeDocId: null,
     activeSidebarTab: "timeline",
@@ -275,6 +277,7 @@
     categorySelectedText: document.getElementById("categorySelectedText"),
     sortDropdown: document.getElementById("sortDropdown"),
     sortSelectedText: document.getElementById("sortSelectedText"),
+    hiddenGemsBtn: document.getElementById("hiddenGemsBtn"),
     clearFiltersBtn: document.getElementById("clearFiltersBtn"),
     scheduleBar: document.getElementById("scheduleBar"),
     schedPills: [...document.querySelectorAll(".sched-pill")],
@@ -504,8 +507,10 @@
     });
     els.sortSelectedText.textContent = SORT_OPTIONS.find((s) => s.value === state.sort)?.label || "Highest Rated";
 
-    const hasFilters = state.era !== "All" || state.category !== "All" || state.search.trim() !== "";
+    const hasFilters = state.era !== "All" || state.category !== "All" || state.gemsOnly || state.search.trim() !== "";
     els.clearFiltersBtn.hidden = !hasFilters;
+    els.hiddenGemsBtn.classList.toggle("is-active", state.gemsOnly);
+    els.hiddenGemsBtn.setAttribute("aria-pressed", String(state.gemsOnly));
   }
 
   function getFilteredDocs() {
@@ -531,12 +536,14 @@
     }
 
     list = list.filter((d) => {
+      if (state.gemsOnly && !d.hiddenGem) return false;
       if (state.era !== "All" && d.era !== state.era) return false;
       if (state.category !== "All" && d.category !== state.category) return false;
       if (!q) return true;
       return (
         d.title.toLowerCase().includes(q) ||
         d.series.toLowerCase().includes(q) ||
+        (d.channel || "").toLowerCase().includes(q) ||
         d.era.toLowerCase().includes(q) ||
         d.category.toLowerCase().includes(q) ||
         d.description.toLowerCase().includes(q)
@@ -647,7 +654,13 @@
     dot.className = "era-dot";
     dot.style.background = eraColor;
     eraBadge.append(dot, doc.era);
-    meta.append(eraBadge, ` • ${formatViews(doc.views)}`);
+    meta.append(eraBadge, ` • ${doc.channel || doc.series} • ${formatViews(doc.views)}`);
+    if (doc.hiddenGem) {
+      const gem = document.createElement("span");
+      gem.className = "gem-badge";
+      gem.textContent = "Hidden Gem";
+      meta.appendChild(gem);
+    }
     if (doc._watchedAt) meta.append(` • ${formatTimeAgo(doc._watchedAt)}`);
 
     const takeaway = document.createElement("p");
@@ -755,12 +768,14 @@
       if (state.era !== "All" && era.id !== state.era) return;
       const eraDocs = docs
         .filter((d) => {
+          if (state.gemsOnly && !d.hiddenGem) return false;
           if (d.era !== era.id) return false;
           if (state.category !== "All" && d.category !== state.category) return false;
           if (!q) return true;
           return (
             d.title.toLowerCase().includes(q) ||
             d.series.toLowerCase().includes(q) ||
+            (d.channel || "").toLowerCase().includes(q) ||
             d.era.toLowerCase().includes(q) ||
             d.description.toLowerCase().includes(q)
           );
@@ -853,6 +868,7 @@
       state.view === "browse" &&
       state.era === "All" &&
       state.category === "All" &&
+      !state.gemsOnly &&
       state.sort === "rating" &&
       state.search.trim() === "";
 
@@ -1152,9 +1168,15 @@
     });
   });
 
+  els.hiddenGemsBtn.addEventListener("click", () => {
+    state.gemsOnly = !state.gemsOnly;
+    render();
+  });
+
   els.clearFiltersBtn.addEventListener("click", () => {
     state.era = "All";
     state.category = "All";
+    state.gemsOnly = false;
     state.search = "";
     els.searchInput.value = "";
     render();
@@ -1164,6 +1186,7 @@
     state.view = "browse";
     state.era = "All";
     state.category = "All";
+    state.gemsOnly = false;
     state.search = "";
     els.searchInput.value = "";
     render();
