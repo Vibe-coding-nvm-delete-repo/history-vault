@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History Vault — World History Documentaries</title>
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://s.ytimg.com">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23e5a93c'/><text x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23111114'>H</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" id="brandHome" aria-label="History Vault Home">
+        <span class="brand-mark">H</span>
+        <span class="brand-text">HISTORY VAULT</span>
+      </a>
+
+      <nav class="library-tabs" aria-label="Library Views">
+        <button class="lib-tab is-active" data-view="browse" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Browse</span>
+        </button>
+        <button class="lib-tab" data-view="watchLater" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Watch Later</span>
+          <span id="watchLaterCount" class="count-pill">0</span>
+        </button>
+        <button class="lib-tab" data-view="saved" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>Saved</span>
+          <span id="savedCount" class="count-pill">0</span>
+        </button>
+        <button class="lib-tab" data-view="history" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span>History</span>
+          <span id="historyCount" class="count-pill">0</span>
+        </button>
+      </nav>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search eras, empires, wars, people..."
+          aria-label="Search documentaries"
+          autocomplete="off"
+        >
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main-shell">
+    <!-- Featured Hero -->
+    <section id="heroSection" class="hero" aria-label="Featured Documentary">
+      <div class="hero-backdrop">
+        <img id="heroImg" src="" alt="" loading="eager">
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="rating-pill" id="heroRating">★ 9.6 / 10</span>
+          <span class="era-chip" id="heroEraChip">19th Century &amp; Industry</span>
+          <span class="meta-dot">•</span>
+          <span id="heroDuration">87 min</span>
+        </div>
+        <h1 id="heroTitle" class="hero-title"></h1>
+        <p id="heroDesc" class="hero-desc"></p>
+        <div class="hero-actions">
+          <button id="heroWatchBtn" class="btn btn-primary" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <span>Watch Now</span>
+          </button>
+          <button id="heroLaterBtn" class="btn btn-secondary" type="button">Watch Later</button>
+          <button id="heroSaveBtn" class="btn btn-secondary" type="button">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-Performance Dropdown Controls Bar -->
+    <section class="controls-bar" aria-label="Filter and sort documentaries">
+      <div class="dropdowns-group">
+        <div class="c-select" id="eraDropdown" data-filter="era">
+          <button class="c-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <svg class="c-select-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="c-select-label">Era</span>
+            <span class="c-select-value" id="eraSelectedText">All Eras (42)</span>
+            <svg class="c-select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="c-select-menu" role="listbox" aria-label="Select Time Period" hidden></div>
+        </div>
+
+        <div class="c-select" id="categoryDropdown" data-filter="category">
+          <button class="c-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <svg class="c-select-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span class="c-select-label">Topic</span>
+            <span class="c-select-value" id="categorySelectedText">All Topics (42)</span>
+            <svg class="c-select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="c-select-menu" role="listbox" aria-label="Select Topic" hidden></div>
+        </div>
+
+        <div class="c-select" id="sortDropdown" data-filter="sort">
+          <button class="c-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <svg class="c-select-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+            <span class="c-select-label">Sort</span>
+            <span class="c-select-value" id="sortSelectedText">Highest Rated (1–10)</span>
+            <svg class="c-select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="c-select-menu" role="listbox" aria-label="Sort Order" hidden></div>
+        </div>
+
+        <button id="clearFiltersBtn" class="clear-chip" type="button" hidden>Clear filters ✕</button>
+      </div>
+
+      <div id="scheduleBar" class="schedule-pills" hidden>
+        <button class="sched-pill is-active" data-sched="all" type="button">All Queued</button>
+        <button class="sched-pill" data-sched="tonight" type="button">Tonight</button>
+        <button class="sched-pill" data-sched="weekend" type="button">This Weekend</button>
+        <button class="sched-pill" data-sched="anytime" type="button">Anytime</button>
+      </div>
+    </section>
+
+    <!-- Top Rated Rail -->
+    <section id="topRatedSection" class="rail-section" aria-label="Top Rated Documentaries">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-accent-dot"></span>
+          Top Rated Across History (9.3+)
+        </h2>
+        <span class="section-sub">Highest-scored essentials</span>
+      </div>
+      <div id="topRatedRail" class="rail-grid"></div>
+    </section>
+
+    <!-- Main Catalog Grid -->
+    <section class="catalog-section" aria-label="Documentary Catalog">
+      <div class="section-header">
+        <h2 id="catalogHeading" class="section-title">Explore All Eras</h2>
+        <div class="section-actions">
+          <span id="catalogCount" class="section-sub">42 films</span>
+          <button id="clearHistoryBtn" class="btn btn-secondary btn-sm" type="button" hidden>Clear History</button>
+        </div>
+      </div>
+      <div id="catalogGrid" class="catalog-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <p id="emptyTitle" class="empty-title">No documentaries match your filter.</p>
+        <button id="resetFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Watch Theater Modal -->
+  <div id="theaterModal" class="theater-backdrop" role="dialog" aria-modal="true" aria-labelledby="theaterTitle" hidden>
+    <div class="theater-shell">
+      <div class="theater-topbar">
+        <div class="theater-brand-line">
+          <span class="rating-pill" id="theaterRating">★ 9.6 / 10</span>
+          <span class="era-chip" id="theaterEraChip"></span>
+          <span id="theaterSeries" class="theater-series"></span>
+        </div>
+        <button id="closeTheaterBtn" class="icon-close-btn" type="button" aria-label="Close player">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="fileProtocolWarn" class="protocol-warn" hidden>
+        Opened via <code>file://</code> — YouTube embeds require HTTP/HTTPS. Use <strong>Open on YouTube ↗</strong> below or the live web URL.
+      </div>
+
+      <div class="theater-layout">
+        <div class="theater-primary">
+          <div class="player-frame-wrap">
+            <div id="ytPlayerMount"></div>
+          </div>
+
+          <div class="live-timeline-bar" id="liveTimelineBar">
+            <div class="live-time-row">
+              <span class="live-badge"><span class="live-dot"></span> TIMELINE</span>
+              <span id="liveChapterLabel" class="live-chapter-label">Ready to play</span>
+              <span id="liveClock" class="live-clock">0:00</span>
+            </div>
+            <div class="live-progress-track">
+              <div id="liveProgressFill" class="live-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="player-actions-bar">
+            <div class="player-title-block">
+              <h2 id="theaterTitle" class="theater-title"></h2>
+              <p id="theaterMeta" class="theater-meta"></p>
+            </div>
+            <div class="player-buttons">
+              <button id="theaterLaterBtn" class="btn btn-secondary btn-sm" type="button">Watch Later</button>
+              <button id="theaterSaveBtn" class="btn btn-secondary btn-sm" type="button">Save</button>
+              <a id="theaterYtLink" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+                Open on YouTube ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="rating-card">
+            <div class="rating-card-head">
+              <div>
+                <span class="rating-kicker">Editorial Rating</span>
+                <div class="rating-big" id="theaterScoreBig">9.6<span>/10</span></div>
+              </div>
+              <p id="theaterReason" class="rating-reason"></p>
+            </div>
+            <div id="scoreBars" class="score-bars"></div>
+          </div>
+        </div>
+
+        <aside class="theater-sidebar" aria-label="Chapters, Comments, and Up Next">
+          <div class="sidebar-tabs" role="tablist">
+            <button class="s-tab is-active" data-stab="timeline" role="tab" aria-selected="true" type="button">Timeline</button>
+            <button class="s-tab" data-stab="comments" role="tab" aria-selected="false" type="button">Comments <span id="cmtBadge" class="s-badge">0</span></button>
+            <button class="s-tab" data-stab="upnext" role="tab" aria-selected="false" type="button">Up Next</button>
+          </div>
+
+          <div id="panelTimeline" class="sidebar-panel">
+            <p id="theaterSummary" class="theater-summary"></p>
+            <div id="chapterList" class="chapter-list"></div>
+          </div>
+
+          <div id="panelComments" class="sidebar-panel" hidden>
+            <div id="commentsList" class="comments-list"></div>
+          </div>
+
+          <div id="panelUpNext" class="sidebar-panel" hidden>
+            <div id="upNextList" class="queue-list"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="enriched-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
