@@ -24,6 +24,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <span>Browse</span>
         </button>
+        <button class="lib-tab" data-view="timeline" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+          <span>World Timeline</span>
+        </button>
         <button class="lib-tab" data-view="watchLater" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>Watch Later</span>
@@ -153,6 +157,7 @@
         </div>
       </div>
       <div id="catalogGrid" class="catalog-grid"></div>
+      <div id="worldTimelineView" class="world-timeline" hidden></div>
       <div id="emptyState" class="empty-state" hidden>
         <p id="emptyTitle" class="empty-title">No documentaries match your filter.</p>
         <button id="resetFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>

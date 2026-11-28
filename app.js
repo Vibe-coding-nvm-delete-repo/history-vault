@@ -14,6 +14,63 @@
     "Cold War & Modern": "#34D399",
   };
 
+  const ERA_SUMMARIES = {
+    "Prehistory & Origins": "From deep geological forces and early human survival to the first megalithic sanctuaries at Göbekli Tepe.",
+    "Ancient Civilizations": "The rise of monumental empires along the Nile, Mediterranean, Mesoamerica, and East Asia.",
+    "Medieval & Renaissance": "Viking voyages, Byzantine survival, the Black Death, and the rebirth of European engineering.",
+    "Early Modern & Revolutions": "Global maritime empires, revolutionary upheavals, and the birth of modern nation-states.",
+    "19th Century & Industry": "The Civil War, transcontinental railroads, steel, oil, and the titans of modern industry.",
+    "World Wars (1914–1945)": "Global mechanized warfare across Europe, North Africa, the Pacific, and the dawn of the atomic age.",
+    "Cold War & Modern": "Supersonic flight, megastructures, space-age physics, and defining moments up to the present day.",
+  };
+
+  const DOC_PERIODS = {
+    IkHXVaWBYEU: { sort: -100000, label: "Deep Earth · Volcanoes" },
+    eW8jnl3vXjM: { sort: -50000, label: "c. 70,000 BCE · Paleolithic" },
+    vXJc_Y3Mf5w: { sort: -10000, label: "c. 10,000 BCE · Neolithic" },
+    "vXJc-Y3Mf5w": { sort: -10000, label: "c. 10,000 BCE · Neolithic" },
+    BEn6ZHtMECM: { sort: -9400, label: "c. 9,400 BCE · Pre-Pottery" },
+    "9cdUxZuarL0": { sort: -2500, label: "c. 2500 BCE · Old Kingdom" },
+    ifX4N84ui7s: { sort: -550, label: "c. 550 BCE · Achaemenid" },
+    gzse_FxSmqU: { sort: -450, label: "c. 450 BCE · Classical Greece" },
+    J9Md7X4WrMQ: { sort: -218, label: "218 BCE · Punic Wars" },
+    svQbhZR0NyA: { sort: -210, label: "210 BCE · Qin & Ming" },
+    gxqPbGqYACw: { sort: -44, label: "44 BCE – 117 CE · Pax Romana" },
+    xiAY4UJfplI: { sort: 80, label: "80 – 476 CE · Imperial Rome" },
+    "nE65Y8-CvQs": { sort: 600, label: "c. 600 CE · Classic Maya" },
+    bK4ypIfEkjg: { sort: 1325, label: "1325 – 1521 · Aztec Empire" },
+    LV801eQzUQ0: { sort: 500, label: "500 – 800 CE · Early Middle Ages" },
+    CXg8tj9xaQg: { sort: 537, label: "537 – 1453 · Byzantine Empire" },
+    J9DwXeAtWrs: { sort: 793, label: "793 – 1066 · Viking Age" },
+    SOZadUVU2BY: { sort: 1347, label: "1347 – 1351 · Black Death" },
+    Jn0WH0tPaJg: { sort: 1456, label: "c. 1456 · Wallachia" },
+    uVEaDUoforU: { sort: 1490, label: "c. 1490 · Italian Renaissance" },
+    "q5O--KZ-0Ws": { sort: 1607, label: "1607 – 1775 · Colonial Era" },
+    jCDwCUK0Zbg: { sort: 1776, label: "1775 – 1783 · Revolution" },
+    E56HCujoVME: { sort: 1804, label: "1804 – 1815 · Napoleonic Era" },
+    cxvi8EQUr6A: { sort: 1815, label: "18th–19th c. · British Empire" },
+    AtNbQnBWGa0: { sort: 1863, label: "July 1863 · Gettysburg" },
+    IW7peTzDhIw: { sort: 1863.1, label: "July 1863 · Little Round Top" },
+    "9jDQfgTZevk": { sort: 1864, label: "1862 – 1865 · Civil War" },
+    DydmaedDIhE: { sort: 1865, label: "1865 – 1877 · Reconstruction" },
+    g180A6k7814: { sort: 1872, label: "1870s · Age of Steel" },
+    HkLqAqOvynk: { sort: 1880, label: "1880s · Rail & Trusts" },
+    fvBYsGRJ7x4: { sort: 1908, label: "1908 · Model T & Reform" },
+    KV8bCE8JC84: { sort: 1914, label: "1914 – 1918 · World War I" },
+    GUCEsrLt9qU: { sort: 1942, label: "Nov 1942 · North Africa" },
+    COC1CZlXWCc: { sort: 1943, label: "1943 · Pacific Air War" },
+    "6VM46P7skNQ": { sort: 1944, label: "Dec 1944 · Battle of the Bulge" },
+    "1y1jGZnzB7U": { sort: 1945, label: "1945 · Atomic Age" },
+    jFxOiXroecc: { sort: 1936, label: "1930s · Megastructures" },
+    w07LG_WjKJ4: { sort: 1947, label: "1947 · Breaking Mach 1" },
+    "w07LG-WjKJ4": { sort: 1947, label: "1947 · Breaking Mach 1" },
+    PS8XT1_EsSQ: { sort: 1950, label: "1950s · Jet Age" },
+    tgkqSPHY8Gk: { sort: 1957, label: "1957 · Mackinac Bridge" },
+    YQFpAEz6iHY: { sort: 2001, label: "2001 – 2016 · 9/11 & Aftermath" },
+    c08Zzc0xepI: { sort: 2020, label: "Modern Physics · Multiverse" },
+    t1bfmHNwLE8: { sort: 2026, label: "Future Earth · Present Day+" },
+  };
+
   const ICONS = {
     clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
     check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -217,6 +274,7 @@
     catalogCount: document.getElementById("catalogCount"),
     clearHistoryBtn: document.getElementById("clearHistoryBtn"),
     catalogGrid: document.getElementById("catalogGrid"),
+    worldTimelineView: document.getElementById("worldTimelineView"),
     emptyState: document.getElementById("emptyState"),
     emptyTitle: document.getElementById("emptyTitle"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
@@ -646,6 +704,118 @@
     els.heroSaveBtn.onclick = () => toggleSaved(featured.id);
   }
 
+  function renderWorldTimeline() {
+    const q = state.search.trim().toLowerCase();
+    const wrapFrag = document.createDocumentFragment();
+
+    // Quick Epoch Jump Bar
+    const jumpBar = document.createElement("div");
+    jumpBar.className = "timeline-jump-bar";
+    eras.forEach((era) => {
+      const color = ERA_COLORS[era.id] || "#E5A93C";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "jump-node";
+      const dot = document.createElement("span");
+      dot.className = "era-dot";
+      dot.style.background = color;
+      const lbl = document.createElement("span");
+      lbl.textContent = era.id;
+      const sp = document.createElement("span");
+      sp.className = "jump-span";
+      sp.textContent = era.span;
+      btn.append(dot, lbl, sp);
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(`era-branch-${era.order}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      jumpBar.appendChild(btn);
+    });
+    wrapFrag.appendChild(jumpBar);
+
+    // Branched Spine
+    const spine = document.createElement("div");
+    spine.className = "timeline-spine";
+    let totalShown = 0;
+
+    eras.forEach((era) => {
+      const eraDocs = docs
+        .filter((d) => {
+          if (d.era !== era.id) return false;
+          if (state.category !== "All" && d.category !== state.category) return false;
+          if (!q) return true;
+          return (
+            d.title.toLowerCase().includes(q) ||
+            d.series.toLowerCase().includes(q) ||
+            d.era.toLowerCase().includes(q) ||
+            d.description.toLowerCase().includes(q)
+          );
+        })
+        .sort((a, b) => {
+          const pa = DOC_PERIODS[a.id]?.sort ?? 0;
+          const pb = DOC_PERIODS[b.id]?.sort ?? 0;
+          return pa - pb || b.rating - a.rating;
+        });
+
+      if (eraDocs.length === 0) return;
+      totalShown += eraDocs.length;
+      const color = ERA_COLORS[era.id] || "#E5A93C";
+
+      const branch = document.createElement("section");
+      branch.className = "era-branch";
+      branch.id = `era-branch-${era.order}`;
+      branch.style.setProperty("--era-color", color);
+
+      const marker = document.createElement("div");
+      marker.className = "era-node-marker";
+      const core = document.createElement("div");
+      core.className = "era-node-core";
+      marker.appendChild(core);
+
+      const header = document.createElement("div");
+      header.className = "era-branch-header";
+      const left = document.createElement("div");
+      const span = document.createElement("span");
+      span.className = "era-branch-span";
+      span.textContent = era.span;
+      const title = document.createElement("h3");
+      title.className = "era-branch-title";
+      title.textContent = era.id;
+      const desc = document.createElement("p");
+      desc.className = "era-branch-desc";
+      desc.textContent = ERA_SUMMARIES[era.id] || "";
+      left.append(span, title, desc);
+
+      const count = document.createElement("span");
+      count.className = "era-branch-count";
+      count.textContent = `${eraDocs.length} ${eraDocs.length === 1 ? "film" : "films"}`;
+      header.append(left, count);
+
+      const cardsGrid = document.createElement("div");
+      cardsGrid.className = "branch-cards-grid";
+      eraDocs.forEach((doc) => {
+        const card = createCard(doc);
+        card.classList.add("branch-card");
+        const pInfo = DOC_PERIODS[doc.id];
+        if (pInfo) {
+          const pTag = document.createElement("span");
+          pTag.className = "branch-period-tag";
+          pTag.textContent = pInfo.label;
+          card.insertBefore(pTag, card.firstChild);
+        }
+        cardsGrid.appendChild(card);
+      });
+
+      branch.append(marker, header, cardsGrid);
+      spine.appendChild(branch);
+    });
+
+    wrapFrag.appendChild(spine);
+    els.worldTimelineView.innerHTML = "";
+    els.worldTimelineView.appendChild(wrapFrag);
+    return totalShown;
+  }
+
   function render() {
     updateCounts();
     renderDropdowns();
@@ -681,11 +851,27 @@
     const filtered = getFilteredDocs().filter((d) => !showTopRail || !topIds.has(d.id));
     const viewTitles = {
       browse: showTopRail ? "Explore All Eras" : state.era !== "All" ? state.era : "All Time Periods",
+      timeline: "World History Branched Timeline (10,000 BCE – Present)",
       watchLater: "Watch Later Queue",
       saved: "Saved Favorites",
       history: "Watch History",
     };
     els.catalogHeading.textContent = viewTitles[state.view];
+
+    if (state.view === "timeline") {
+      els.catalogGrid.hidden = true;
+      els.worldTimelineView.hidden = false;
+      const shown = renderWorldTimeline();
+      els.catalogCount.textContent = `${shown} ${shown === 1 ? "film" : "films"} across 7 eras`;
+      els.emptyState.hidden = shown > 0;
+      if (shown === 0) {
+        els.emptyTitle.textContent = "No timeline documentaries match your current filters.";
+      }
+      return;
+    }
+
+    els.worldTimelineView.hidden = true;
+    els.catalogGrid.hidden = false;
     els.catalogCount.textContent = `${filtered.length} ${filtered.length === 1 ? "film" : "films"}`;
 
     const gridFrag = document.createDocumentFragment();

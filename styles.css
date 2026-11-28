@@ -1223,10 +1223,192 @@ select:focus-visible {
   color: var(--text-secondary);
 }
 
+/* World History Branched Timeline */
+.world-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.timeline-jump-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 6px 2px 10px;
+}
+
+.timeline-jump-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.jump-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 130ms ease, transform 120ms ease;
+}
+
+.jump-node:hover {
+  background: var(--bg-hover);
+  transform: translateY(-1px);
+}
+
+.jump-span {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.timeline-spine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-left: 34px;
+}
+
+.timeline-spine::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    #F59E0B 0%,
+    #E5A93C 18%,
+    #A855F7 36%,
+    #38BDF8 54%,
+    #FB7185 72%,
+    #EF4444 86%,
+    #34D399 100%
+  );
+  opacity: 0.55;
+}
+
+.era-branch {
+  position: relative;
+}
+
+.era-node-marker {
+  position: absolute;
+  left: -34px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.era-node-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--era-color, var(--accent));
+  box-shadow: 0 0 14px var(--era-color, var(--accent));
+}
+
+.era-branch-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.era-branch-span {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--era-color, var(--accent));
+  margin-bottom: 3px;
+}
+
+.era-branch-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.era-branch-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.era-branch-count {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.branch-cards-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.branch-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 10px;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.branch-card:hover {
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+}
+
+.branch-period-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--era-color, var(--accent));
+  font-size: 12px;
+  font-weight: 700;
+}
+
 @media (max-width: 1120px) {
   .rail-grid,
   .catalog-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .branch-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .theater-layout {
@@ -1353,9 +1535,34 @@ select:focus-visible {
   }
 
   .rail-grid,
-  .catalog-grid {
+  .catalog-grid,
+  .branch-cards-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 18px;
+  }
+
+  .timeline-spine {
+    padding-left: 24px;
+    gap: 28px;
+  }
+
+  .timeline-spine::before {
+    left: 7px;
+  }
+
+  .era-node-marker {
+    left: -24px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .era-node-core {
+    width: 9px;
+    height: 9px;
+  }
+
+  .era-branch-header {
+    padding: 12px 14px;
   }
 
   .theater-backdrop {
