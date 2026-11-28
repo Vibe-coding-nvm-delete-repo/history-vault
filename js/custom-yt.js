@@ -1,0 +1,89 @@
+window.HV_CUSTOM_YT = (() => {
+  const { addCustomDoc } = window.HV_STORE;
+  const PIPED_INSTANCES = [
+    "https://pipedapi.kavin.rocks",
+    "https://pipedapi.adminforge.de",
+    "https://api.piped.private.coffee",
+  ];
+
+  function extractVideoId(input) {
+    const s = (input || "").trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+    const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function makeCustomDoc(id, title, channel, durationMin) {
+    return {
+      id,
+      title: title || `YouTube Video (${id})`,
+      episodeTag: durationMin ? `${durationMin}m` : "Custom",
+      series: channel || "YouTube",
+      channel: channel || "YouTube",
+      era: "Cold War & Modern",
+      eraOrder: 7,
+      category: "Society & Turning Points",
+      rating: 9.0,
+      hiddenGem: false,
+      scores: { depth: 9.0, storytelling: 9.0, production: 9.0, rewatch: 9.0 },
+      ratingReason: `Added directly from YouTube (${channel || "YouTube"}).`,
+      durationMin: durationMin || 30,
+      views: 0,
+      year: new Date().getFullYear(),
+      description: `Custom YouTube video added to your History Vault library.`,
+      url: `https://www.youtube.com/watch?v=${id}`,
+      embedUrl: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`,
+      thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      fallbackThumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    };
+  }
+
+  async function addByInput(rawInput) {
+    const id = extractVideoId(rawInput);
+    if (!id) throw new Error("Please enter a valid YouTube URL or 11-character video ID.");
+    let title = `YouTube Video (${id})`;
+    let channel = "YouTube";
+    try {
+      const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
+      if (res.ok) {
+        const data = await res.json();
+        title = data.title || title;
+        channel = data.author_name || channel;
+      }
+    } catch {}
+    return addCustomDoc(makeCustomDoc(id, title, channel, 30));
+  }
+
+  function mapPipedItems(items) {
+    return (items || [])
+      .filter((it) => it.url && it.title)
+      .slice(0, 10)
+      .map((it) => {
+        const id = extractVideoId(it.url);
+        return {
+          id,
+          title: it.title,
+          channel: it.uploaderName || "YouTube",
+          durationMin: Math.max(1, Math.round((it.duration || 600) / 60)),
+          thumbnail: it.thumbnail || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        };
+      })
+      .filter((x) => x.id);
+  }
+
+  async function searchYouTube(query) {
+    const q = encodeURIComponent(query.trim());
+    for (const host of PIPED_INSTANCES) {
+      try {
+        const res = await fetch(`${host}/search?q=${q}&filter=videos`, { signal: AbortSignal.timeout(4500) });
+        if (!res.ok) continue;
+        const json = await res.json();
+        const mapped = mapPipedItems(json.items);
+        if (mapped.length > 0) return mapped;
+      } catch {}
+    }
+    return [];
+  }
+
+  return { extractVideoId, makeCustomDoc, addByInput, searchYouTube };
+})();

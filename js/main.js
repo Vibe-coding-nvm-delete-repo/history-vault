@@ -1,8 +1,9 @@
 (() => {
   const { ERA_COLORS, ICONS, SORT_OPTIONS } = window.HV_CONSTANTS;
-  const { docs, eras, docsById, eraCounts, catCounts, state, saveLibrary, getFilteredDocs, toggleWatchLater, toggleSaved } = window.HV_STORE;
+  const { docs, eras, docsById, eraCounts, catCounts, state, saveLibrary, addBookmark, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved } = window.HV_STORE;
   const player = window.HV_PLAYER;
   const ui = window.HV_RENDER;
+  const customYt = window.HV_CUSTOM_YT;
 
   const els = {
     brandHome: document.getElementById("brandHome"),
@@ -69,13 +70,27 @@
     ctrlVolumeSlider: document.getElementById("ctrlVolumeSlider"),
     ctrlVolPct: document.getElementById("ctrlVolPct"),
     speedPills: document.getElementById("speedPills"),
+    ctrlBookmarkBtn: document.getElementById("ctrlBookmarkBtn"),
+    ctrlCinemaBtn: document.getElementById("ctrlCinemaBtn"),
+    ctrlSleepBtn: document.getElementById("ctrlSleepBtn"),
+    ctrlAutoBtn: document.getElementById("ctrlAutoBtn"),
     ctrlFsBtn: document.getElementById("ctrlFsBtn"),
+    openCustomYtBtn: document.getElementById("openCustomYtBtn"),
+    customYtModal: document.getElementById("customYtModal"),
+    closeCustomYtBtn: document.getElementById("closeCustomYtBtn"),
+    ytLinkForm: document.getElementById("ytLinkForm"),
+    ytLinkInput: document.getElementById("ytLinkInput"),
+    ytSearchForm: document.getElementById("ytSearchForm"),
+    ytSearchInput: document.getElementById("ytSearchInput"),
+    ytStatusMsg: document.getElementById("ytStatusMsg"),
+    ytSearchResults: document.getElementById("ytSearchResults"),
     sidebarTabs: [...document.querySelectorAll(".s-tab")],
     cmtBadge: document.getElementById("cmtBadge"),
     panelTimeline: document.getElementById("panelTimeline"),
     panelComments: document.getElementById("panelComments"),
     panelUpNext: document.getElementById("panelUpNext"),
     theaterSummary: document.getElementById("theaterSummary"),
+    bookmarkList: document.getElementById("bookmarkList"),
     chapterList: document.getElementById("chapterList"),
     commentsList: document.getElementById("commentsList"),
     upNextList: document.getElementById("upNextList"),
@@ -296,13 +311,40 @@
     if (state.view === "history") render();
   }
 
+  function bookmarkCurrentMoment() {
+    if (!state.activeDocId) return;
+    addBookmark(state.activeDocId, player.getCurrentTimeSafe(), els.liveChapterLabel.textContent);
+    ui.renderBookmarks(els, state.activeDocId);
+  }
+
+  function toggleCinemaMode() {
+    const active = els.theaterModal.classList.toggle("is-cinema");
+    els.ctrlCinemaBtn.classList.toggle("is-active", active);
+  }
+
+  const KEY_ACTIONS = {
+    " ": (e) => { e.preventDefault(); player.togglePlayPause(); },
+    k: () => player.togglePlayPause(),
+    m: () => player.toggleMuteFast(),
+    j: () => player.seek(Math.max(0, player.getCurrentTimeSafe() - 10)),
+    arrowleft: () => player.seek(Math.max(0, player.getCurrentTimeSafe() - 10)),
+    l: () => player.seek(player.getCurrentTimeSafe() + 10),
+    arrowright: () => player.seek(player.getCurrentTimeSafe() + 10),
+    f: () => player.toggleFullscreen(),
+    b: () => bookmarkCurrentMoment(),
+    c: () => toggleCinemaMode(),
+    "[": () => player.stepSpeed(-1),
+    "]": () => player.stepSpeed(1),
+  };
+
   function handleTheaterKey(e) {
     const k = e.key.toLowerCase();
-    if (e.key === " " || k === "k") { e.preventDefault(); player.togglePlayPause(); }
-    else if (k === "m") player.toggleMuteFast();
-    else if (k === "j" || e.key === "ArrowLeft") player.seek(Math.max(0, player.getCurrentTimeSafe() - 10));
-    else if (k === "l" || e.key === "ArrowRight") player.seek(player.getCurrentTimeSafe() + 10);
-    else if (k === "f") player.toggleFullscreen();
+    const fn = KEY_ACTIONS[k];
+    if (fn) { fn(e); return; }
+    if (e.key >= "0" && e.key <= "9") {
+      const doc = docsById.get(state.activeDocId);
+      if (doc) player.seek(Math.floor((Number(e.key) / 10) * player.getTotalDuration(doc)));
+    }
   }
 
   function handleKeydown(e) {
@@ -326,14 +368,81 @@
     render();
   }
 
+  function playNextInQueue() {
+    const queueIds = Object.keys(state.lib.watchLater).filter((id) => id !== state.activeDocId && docsById.has(id));
+    const nextId = queueIds[0] || docs.find((d) => d.id !== state.activeDocId)?.id;
+    if (nextId) ui.openTheater(els, nextId, updateCounts);
+  }
+
+  function renderYtResults(items) {
+    const frag = document.createDocumentFragment();
+    items.forEach((it) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "yt-result-card";
+      btn.innerHTML = `<img src="${it.thumbnail}" alt=""><div><div class="yt-result-title"></div><div class="yt-result-meta">${it.channel} • ${it.durationMin}m</div></div>`;
+      btn.querySelector(".yt-result-title").textContent = it.title;
+      btn.addEventListener("click", () => {
+        const doc = addCustomDoc(customYt.makeCustomDoc(it.id, it.title, it.channel, it.durationMin));
+        els.customYtModal.hidden = true;
+        render();
+        if (doc) ui.openTheater(els, doc.id, updateCounts);
+      });
+      frag.appendChild(btn);
+    });
+    els.ytSearchResults.innerHTML = "";
+    els.ytSearchResults.appendChild(frag);
+  }
+
   // Event Wiring
-  player.bindControls(els);
+  player.bindControls(els, playNextInQueue);
+  els.openCustomYtBtn.addEventListener("click", () => { els.customYtModal.hidden = false; els.ytLinkInput.focus(); });
+  els.closeCustomYtBtn.addEventListener("click", () => { els.customYtModal.hidden = true; });
+  els.customYtModal.addEventListener("click", (e) => { if (e.target === els.customYtModal) els.customYtModal.hidden = true; });
+  els.ytLinkForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const doc = await customYt.addByInput(els.ytLinkInput.value);
+      els.ytLinkInput.value = "";
+      els.customYtModal.hidden = true;
+      render();
+      if (doc) ui.openTheater(els, doc.id, updateCounts);
+    } catch (err) {
+      els.ytStatusMsg.hidden = false;
+      els.ytStatusMsg.textContent = err.message;
+    }
+  });
+  els.ytSearchForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = els.ytSearchInput.value.trim();
+    if (!q) return;
+    els.ytStatusMsg.hidden = false;
+    els.ytStatusMsg.textContent = "Searching YouTube...";
+    const items = await customYt.searchYouTube(q);
+    if (items.length === 0) {
+      els.ytStatusMsg.innerHTML = `Search mirrors busy — <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Open YouTube Search ↗</a> and paste the link above.`;
+      return;
+    }
+    els.ytStatusMsg.hidden = true;
+    renderYtResults(items);
+  });
   setupDropdown(els.eraDropdown);
   setupDropdown(els.categoryDropdown);
   setupDropdown(els.sortDropdown);
   document.addEventListener("click", closeAllDropdowns);
   document.addEventListener("keydown", handleKeydown);
-  [els.topRatedRail, els.catalogGrid, els.worldTimelineView].forEach((c) => c.addEventListener("click", handleContainerClick));
+  let hoverCueTimer = null;
+  [els.topRatedRail, els.catalogGrid, els.worldTimelineView].forEach((c) => {
+    c.addEventListener("click", handleContainerClick);
+    c.addEventListener("pointerenter", (e) => {
+      const card = e.target.closest?.(".doc-card");
+      if (!card) return;
+      if (hoverCueTimer) clearTimeout(hoverCueTimer);
+      hoverCueTimer = setTimeout(() => player.cueOnHover(card.dataset.id), 120);
+    }, true);
+  });
+  els.ctrlBookmarkBtn.addEventListener("click", bookmarkCurrentMoment);
+  els.ctrlCinemaBtn.addEventListener("click", toggleCinemaMode);
   els.catalogGrid.addEventListener("change", (e) => {
     const sel = e.target.closest(".doc-schedule-select");
     const card = e.target.closest(".doc-card");

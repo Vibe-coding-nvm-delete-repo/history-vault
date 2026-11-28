@@ -113,10 +113,66 @@
 }
 
 .scrub-fill {
+  width: 100%;
   height: 100%;
   border-radius: var(--radius-pill);
   background: linear-gradient(90deg, var(--accent), var(--accent-emerald));
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
   pointer-events: none;
+}
+
+.ctrl-btn--text {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 10px;
+}
+
+.ctrl-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.theater-backdrop.is-cinema {
+  background: #000;
+}
+
+.theater-backdrop.is-cinema .theater-shell {
+  background: #050507;
+  max-width: 1120px;
+}
+
+.theater-backdrop.is-cinema .theater-layout {
+  grid-template-columns: 1fr;
+}
+
+.theater-backdrop.is-cinema .theater-sidebar {
+  display: none;
+}
+
+.bookmark-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bookmark-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: rgba(229, 169, 60, 0.12);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .scrub-thumb {

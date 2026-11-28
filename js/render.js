@@ -124,6 +124,22 @@ window.HV_RENDER = (() => {
     card.querySelector(".doc-meta").appendChild(s);
   }
 
+  function syncCardResume(card, docId) {
+    const p = state.lib.progress[docId];
+    const thumb = card.querySelector(".doc-thumb");
+    if (!thumb) return;
+    let track = thumb.querySelector(".card-resume-track");
+    if (!p || p.sec < 12) { track?.remove(); return; }
+    const pct = Math.min(100, Math.round((p.sec / Math.max(1, p.dur)) * 100));
+    if (!track) {
+      track = document.createElement("div");
+      track.className = "card-resume-track";
+      track.innerHTML = '<div class="card-resume-fill"></div>';
+      thumb.appendChild(track);
+    }
+    track.firstElementChild.style.width = `${pct}%`;
+  }
+
   function getOrCreateCard(doc, opts = {}) {
     const pool = opts.showPeriod ? timelinePool : browsePool;
     let card = pool.get(doc.id);
@@ -144,6 +160,7 @@ window.HV_RENDER = (() => {
     syncCardButtons(card, doc.id);
     syncScheduleRow(card, doc.id, Boolean(opts.showSchedule));
     syncWatchedAt(card, opts.watchedAt || null);
+    syncCardResume(card, doc.id);
     return card;
   }
 
@@ -223,6 +240,23 @@ window.HV_RENDER = (() => {
     const isSaved = state.lib.saved.has(id);
     els.theaterSaveBtn.innerHTML = `${isSaved ? ICONS.bookmarkFill : ICONS.bookmark}<span>${isSaved ? "Saved" : "Save"}</span>`;
     els.theaterSaveBtn.classList.toggle("is-active", isSaved);
+  }
+
+  function renderBookmarks(els, docId) {
+    const list = state.lib.bookmarks[docId] || [];
+    els.bookmarkList.hidden = list.length === 0;
+    if (list.length === 0) { els.bookmarkList.innerHTML = ""; return; }
+    const frag = document.createDocumentFragment();
+    list.forEach((b) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bookmark-chip";
+      btn.innerHTML = `<span>★ ${formatTimestamp(b.sec)}</span><span>${b.label}</span>`;
+      btn.addEventListener("click", () => player.seek(b.sec));
+      frag.appendChild(btn);
+    });
+    els.bookmarkList.innerHTML = "";
+    els.bookmarkList.appendChild(frag);
   }
 
   function renderChapters(els, chapters) {
@@ -315,6 +349,7 @@ window.HV_RENDER = (() => {
     els.scoreBars.appendChild(barFrag);
 
     const extra = enriched[doc.id] || { chapters: [], comments: [] };
+    renderBookmarks(els, doc.id);
     renderChapters(els, extra.chapters || []);
     renderComments(els, extra.comments || []);
     renderUpNext(els, doc, (nextId) => openTheater(els, nextId, updateCountsFn));
@@ -327,5 +362,5 @@ window.HV_RENDER = (() => {
     els.closeTheaterBtn.focus();
   }
 
-  return { getOrCreateCard, syncCardButtons, renderWorldTimeline, openTheater };
+  return { getOrCreateCard, syncCardButtons, renderBookmarks, renderWorldTimeline, openTheater };
 })();

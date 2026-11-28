@@ -142,6 +142,13 @@ try:
         page.dispatch_event("#ctrlVolumeSlider", "input")
         assert page.text_content("#ctrlVolPct").strip() == "65%"
         page.click("#ctrlPlayBtn")
+        page.click("#ctrlBookmarkBtn")
+        assert page.locator("#bookmarkList .bookmark-chip").count() == 1, "Bookmark chip not added"
+        page.click("#ctrlCinemaBtn")
+        assert page.locator("#theaterModal.is-cinema").count() == 1, "Cinema mode not toggled"
+        page.click("#ctrlCinemaBtn")
+        page.click("#ctrlSleepBtn")
+        assert page.text_content("#ctrlSleepBtn").strip() == "30m", "Sleep timer did not cycle"
         page.screenshot(path=os.path.join(QA_DIR, "desktop-theater.png"), full_page=False)
 
         # Switch to Comments tab & verify top YouTube comments (or empty state)
@@ -170,6 +177,15 @@ try:
 
         # Clicking a branched video in World Timeline opens Theater
         page.click("#worldTimelineView .branch-card:first-child .doc-thumb")
+        page.wait_for_selector("#theaterModal:not([hidden])")
+        page.keyboard.press("Escape")
+        page.wait_for_function("() => document.getElementById('theaterModal').hidden === true")
+
+        # Test Add Any YouTube Link modal
+        page.click("#openCustomYtBtn")
+        page.wait_for_selector("#customYtModal:not([hidden])")
+        page.fill("#ytLinkInput", "https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+        page.click("#ytLinkForm button[type='submit']")
         page.wait_for_selector("#theaterModal:not([hidden])")
         page.keyboard.press("Escape")
         page.wait_for_function("() => document.getElementById('theaterModal').hidden === true")

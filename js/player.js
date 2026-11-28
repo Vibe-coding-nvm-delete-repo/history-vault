@@ -1,6 +1,6 @@
 window.HV_PLAYER = (() => {
   const { ICONS, formatTimestamp } = window.HV_CONSTANTS;
-  const { docs, docsById, enriched, state } = window.HV_STORE;
+  const { docs, docsById, enriched, state, saveProgress } = window.HV_STORE;
   const PREFS_KEY = "history_vault_player_prefs_v1";
 
   let prefs = { volume: 85, muted: false, speed: 1 };
@@ -14,7 +14,12 @@ window.HV_PLAYER = (() => {
   let pendingVideoId = null;
   let timelineTimer = null;
   let saveTimer = null;
+  let sleepTimerId = null;
+  let sleepMins = 0;
   let isPlaying = true;
+  let autoPlayNext = true;
+  let onEndedCallback = null;
+  let tickCount = 0;
   let els = null;
 
   function scheduleSavePrefs() {
@@ -31,6 +36,7 @@ window.HV_PLAYER = (() => {
       if (prefs.muted) ytPlayer.mute?.();
       else ytPlayer.unMute?.();
       ytPlayer.setPlaybackRate?.(prefs.speed);
+      ytPlayer.setPlaybackQuality?.("hd1080");
     } catch {}
   }
 
@@ -50,8 +56,7 @@ window.HV_PLAYER = (() => {
   function togglePlayPause() {
     isPlaying = !isPlaying;
     syncUI();
-    if (!ytPlayer) return;
-    try { isPlaying ? ytPlayer.playVideo() : ytPlayer.pauseVideo(); } catch {}
+    try { isPlaying ? ytPlayer?.playVideo?.() : ytPlayer?.pauseVideo?.(); } catch {}
   }
 
   function setVolumeFast(val) {
@@ -60,10 +65,9 @@ window.HV_PLAYER = (() => {
     prefs.muted = v === 0;
     syncUI();
     scheduleSavePrefs();
-    if (!ytPlayer) return;
     try {
-      ytPlayer.setVolume(v);
-      v === 0 ? ytPlayer.mute() : ytPlayer.unMute();
+      ytPlayer?.setVolume?.(v);
+      v === 0 ? ytPlayer?.mute?.() : ytPlayer?.unMute?.();
     } catch {}
   }
 
@@ -72,10 +76,9 @@ window.HV_PLAYER = (() => {
     if (!prefs.muted && prefs.volume === 0) prefs.volume = 85;
     syncUI();
     scheduleSavePrefs();
-    if (!ytPlayer) return;
     try {
-      if (prefs.muted) ytPlayer.mute();
-      else { ytPlayer.unMute(); ytPlayer.setVolume(prefs.volume); }
+      if (prefs.muted) ytPlayer?.mute?.();
+      else { ytPlayer?.unMute?.(); ytPlayer?.setVolume?.(prefs.volume); }
     } catch {}
   }
 
@@ -84,6 +87,13 @@ window.HV_PLAYER = (() => {
     syncUI();
     scheduleSavePrefs();
     try { ytPlayer?.setPlaybackRate?.(prefs.speed); } catch {}
+  }
+
+  function stepSpeed(delta) {
+    const speeds = [0.75, 1, 1.25, 1.5, 1.75, 2];
+    const idx = speeds.indexOf(prefs.speed);
+    const next = speeds[Math.max(0, Math.min(speeds.length - 1, (idx === -1 ? 1 : idx) + delta))];
+    setSpeedFast(next);
   }
 
   function handleStateChange(e) {
@@ -95,6 +105,8 @@ window.HV_PLAYER = (() => {
     } else if (e.data === window.YT.PlayerState.PAUSED) {
       isPlaying = false;
       syncUI();
+    } else if (e.data === window.YT.PlayerState.ENDED && autoPlayNext && onEndedCallback) {
+      onEndedCallback();
     }
   }
 
@@ -108,7 +120,7 @@ window.HV_PLAYER = (() => {
       events: {
         onReady: () => {
           applyPrefs();
-          if (pendingVideoId) { ytPlayer.loadVideoById(pendingVideoId); pendingVideoId = null; }
+          if (pendingVideoId) { mountOrLoad(pendingVideoId); pendingVideoId = null; }
         },
         onStateChange: handleStateChange,
       },
@@ -118,23 +130,31 @@ window.HV_PLAYER = (() => {
   function loadYouTubeApi() {
     if (window.YT?.Player) { ytApiReady = true; prewarmPlayer(); return; }
     const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      ytApiReady = true;
-      if (typeof prev === "function") prev();
-      prewarmPlayer();
-    };
+    window.onYouTubeIframeAPIReady = () => { ytApiReady = true; prev?.(); prewarmPlayer(); };
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
     tag.async = true;
     document.head.appendChild(tag);
   }
 
+  function cueOnHover(videoId) {
+    if (state.activeDocId || !ytPlayer?.cueVideoById) return;
+    try { ytPlayer.cueVideoById({ videoId, suggestedQuality: "hd1080" }); } catch {}
+  }
+
+  function getResumeSeconds(videoId) {
+    const p = state.lib.progress[videoId];
+    if (!p || p.sec < 12 || p.sec >= p.dur - 20) return 0;
+    return p.sec;
+  }
+
   function mountOrLoad(videoId) {
     pendingVideoId = videoId;
     isPlaying = true;
     syncUI();
+    const startSeconds = getResumeSeconds(videoId);
     if (ytPlayer?.loadVideoById) {
-      ytPlayer.loadVideoById(videoId);
+      ytPlayer.loadVideoById({ videoId, startSeconds, suggestedQuality: "hd1080" });
       applyPrefs();
       pendingVideoId = null;
       return;
@@ -142,7 +162,8 @@ window.HV_PLAYER = (() => {
     if (ytApiReady) { prewarmPlayer(); return; }
     const mount = document.getElementById("ytPlayerMount");
     if (!mount) return;
-    mount.innerHTML = `<iframe id="ytFallbackFrame" title="Documentary Player" src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&enablejsapi=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    const startParam = startSeconds > 0 ? `&start=${startSeconds}` : "";
+    mount.innerHTML = `<iframe id="ytFallbackFrame" title="Documentary Player" src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${startParam}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   }
 
   function seek(seconds) {
@@ -151,7 +172,7 @@ window.HV_PLAYER = (() => {
       ytPlayer.playVideo();
     } else {
       const frame = document.getElementById("ytFallbackFrame");
-      if (frame && state.activeDocId) frame.src = `https://www.youtube.com/embed/${state.activeDocId}?autoplay=1&rel=0&playsinline=1&start=${seconds}`;
+      if (frame && state.activeDocId) frame.src = `https://www.youtube-nocookie.com/embed/${state.activeDocId}?autoplay=1&rel=0&playsinline=1&start=${seconds}`;
     }
     updateTimelineUI(seconds);
   }
@@ -161,10 +182,7 @@ window.HV_PLAYER = (() => {
   }
 
   function getTotalDuration(doc) {
-    try {
-      const d = ytPlayer?.getDuration?.();
-      if (d > 0) return d;
-    } catch {}
+    try { const d = ytPlayer?.getDuration?.(); if (d > 0) return d; } catch {}
     return doc.durationMin * 60;
   }
 
@@ -182,11 +200,22 @@ window.HV_PLAYER = (() => {
     if (!doc || !els) return;
     const curSec = typeof overrideSec === "number" ? overrideSec : getCurrentTimeSafe();
     const totalSec = getTotalDuration(doc);
-    const pct = Math.min(100, Math.max(0, (curSec / Math.max(1, totalSec)) * 100));
-    els.liveProgressFill.style.width = `${pct.toFixed(1)}%`;
-    if (els.scrubThumb) els.scrubThumb.style.left = `${pct.toFixed(1)}%`;
+    const ratio = Math.min(1, Math.max(0, curSec / Math.max(1, totalSec)));
+    els.liveProgressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (els.scrubThumb) els.scrubThumb.style.left = `${(ratio * 100).toFixed(2)}%`;
     els.liveClock.textContent = `${formatTimestamp(curSec)} / ${formatTimestamp(totalSec)}`;
     updateActiveChapter(enriched[doc.id]?.chapters || [], curSec);
+    if (++tickCount % 4 === 0 && curSec > 10) saveProgress(doc.id, curSec, totalSec);
+  }
+
+  function cycleSleepTimer() {
+    if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
+    sleepMins = sleepMins === 0 ? 30 : sleepMins === 30 ? 60 : 0;
+    els.ctrlSleepBtn.textContent = sleepMins ? `${sleepMins}m` : "Off";
+    els.ctrlSleepBtn.classList.toggle("is-active", sleepMins > 0);
+    if (sleepMins > 0) {
+      sleepTimerId = setTimeout(() => { isPlaying = false; syncUI(); ytPlayer?.pauseVideo?.(); sleepMins = 0; els.ctrlSleepBtn.textContent = "Off"; els.ctrlSleepBtn.classList.remove("is-active"); }, sleepMins * 60000);
+    }
   }
 
   function startTimer() {
@@ -197,6 +226,8 @@ window.HV_PLAYER = (() => {
   function stopPlayback() {
     pendingVideoId = null;
     if (timelineTimer) { clearInterval(timelineTimer); timelineTimer = null; }
+    const doc = docsById.get(state.activeDocId);
+    if (doc) saveProgress(doc.id, getCurrentTimeSafe(), getTotalDuration(doc));
     try { ytPlayer?.pauseVideo?.(); } catch {}
     const frame = document.getElementById("ytFallbackFrame");
     if (frame) frame.src = "";
@@ -207,8 +238,15 @@ window.HV_PLAYER = (() => {
     else els.playerContainer.requestFullscreen?.().catch(() => {});
   }
 
-  function bindControls(domRefs) {
+  function toggleAutoPlay() {
+    autoPlayNext = !autoPlayNext;
+    els.ctrlAutoBtn.classList.toggle("is-active", autoPlayNext);
+    els.ctrlAutoBtn.textContent = autoPlayNext ? "Auto" : "Manual";
+  }
+
+  function bindControls(domRefs, endedCb) {
     els = domRefs;
+    onEndedCallback = endedCb || null;
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));
     idle(loadYouTubeApi);
     els.ctrlPlayBtn.addEventListener("click", togglePlayPause);
@@ -216,19 +254,18 @@ window.HV_PLAYER = (() => {
     els.ctrlFwdBtn.addEventListener("click", () => seek(getCurrentTimeSafe() + 10));
     els.ctrlMuteBtn.addEventListener("click", toggleMuteFast);
     els.ctrlVolumeSlider.addEventListener("input", (e) => setVolumeFast(e.target.value));
+    els.ctrlVolumeSlider.parentElement.addEventListener("wheel", (e) => { e.preventDefault(); setVolumeFast(prefs.volume + (e.deltaY < 0 ? 5 : -5)); }, { passive: false });
+    els.ctrlSleepBtn.addEventListener("click", cycleSleepTimer);
+    els.ctrlAutoBtn.addEventListener("click", toggleAutoPlay);
     els.ctrlFsBtn.addEventListener("click", toggleFullscreen);
-    els.speedPills.addEventListener("click", (e) => {
-      const btn = e.target.closest(".speed-pill");
-      if (btn) setSpeedFast(btn.dataset.speed);
-    });
+    els.speedPills.addEventListener("click", (e) => { const btn = e.target.closest(".speed-pill"); if (btn) setSpeedFast(btn.dataset.speed); });
     els.scrubWrap.addEventListener("click", (e) => {
       const doc = docsById.get(state.activeDocId);
       if (!doc) return;
       const rect = els.scrubWrap.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
-      seek(Math.floor(ratio * doc.durationMin * 60));
+      seek(Math.floor(Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width))) * getTotalDuration(doc)));
     });
   }
 
-  return { mountOrLoad, seek, startTimer, stopPlayback, updateTimelineUI, togglePlayPause, toggleMuteFast, getCurrentTimeSafe, toggleFullscreen, bindControls };
+  return { mountOrLoad, cueOnHover, seek, startTimer, stopPlayback, updateTimelineUI, togglePlayPause, toggleMuteFast, stepSpeed, getCurrentTimeSafe, getTotalDuration, toggleFullscreen, bindControls };
 })();

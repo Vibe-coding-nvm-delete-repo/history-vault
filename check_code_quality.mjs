@@ -16,15 +16,21 @@ const FILES = [
   "js/store.js",
   "js/player.js",
   "js/render.js",
+  "js/custom-yt.js",
   "js/main.js",
 ];
 
 let failed = false;
 for (const rel of FILES) {
   const full = path.join(ROOT, rel);
-  const lines = fs.readFileSync(full, "utf8").split(/\r?\n/).length;
+  const content = fs.readFileSync(full, "utf8");
+  const lines = content.split(/\r?\n/).length;
   const ok = lines < 500;
   if (!ok) failed = true;
+  if (rel.startsWith("css/") && /backdrop-filter\s*:/i.test(content)) {
+    failed = true;
+    console.error(`PERF FAIL: ${rel} contains backdrop-filter`);
+  }
   console.log(`LOC ${rel.padEnd(20)} ${String(lines).padStart(4)} / 500  ${ok ? "OK" : "FAIL"}`);
 }
 

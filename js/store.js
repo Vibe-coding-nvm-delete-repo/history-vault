@@ -14,19 +14,24 @@ window.HV_STORE = (() => {
     catCounts.set(d.category, (catCounts.get(d.category) || 0) + 1);
   }
 
+  const isObj = (v) => Boolean(v && typeof v === "object" && !Array.isArray(v));
+  const safeArr = (v) => (Array.isArray(v) ? v : []);
+  const emptyLib = () => ({ watchLater: {}, saved: new Set(), history: [], progress: {}, bookmarks: {} });
+
   function loadLibrary() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { watchLater: {}, saved: new Set(), history: [] };
+      if (!raw) return emptyLib();
       const parsed = JSON.parse(raw);
-      const wl = parsed.watchLater && typeof parsed.watchLater === "object" && !Array.isArray(parsed.watchLater) ? parsed.watchLater : {};
       return {
-        watchLater: wl,
-        saved: new Set(Array.isArray(parsed.saved) ? parsed.saved : []),
-        history: Array.isArray(parsed.history) ? parsed.history : [],
+        watchLater: isObj(parsed.watchLater) ? parsed.watchLater : {},
+        saved: new Set(safeArr(parsed.saved)),
+        history: safeArr(parsed.history),
+        progress: isObj(parsed.progress) ? parsed.progress : {},
+        bookmarks: isObj(parsed.bookmarks) ? parsed.bookmarks : {},
       };
     } catch {
-      return { watchLater: {}, saved: new Set(), history: [] };
+      return emptyLib();
     }
   }
 
@@ -51,8 +56,29 @@ window.HV_STORE = (() => {
         watchLater: state.lib.watchLater,
         saved: [...state.lib.saved],
         history: state.lib.history.slice(0, 60),
+        progress: state.lib.progress,
+        bookmarks: state.lib.bookmarks,
+        customDocs: state.lib.customDocs || [],
       }));
     } catch {}
+  }
+
+  function saveProgress(id, sec, durSec) {
+    if (!id || sec < 10) return;
+    state.lib.progress[id] = { sec: Math.floor(sec), dur: Math.max(1, Math.floor(durSec)) };
+    saveLibrary();
+  }
+
+  function addBookmark(id, sec, label) {
+    if (!id) return;
+    const list = Array.isArray(state.lib.bookmarks[id]) ? state.lib.bookmarks[id] : [];
+    const t = Math.floor(sec);
+    if (!list.some((b) => Math.abs(b.sec - t) < 3)) {
+      list.push({ sec: t, label: label || "Saved moment" });
+      list.sort((a, b) => a.sec - b.sec);
+      state.lib.bookmarks[id] = list;
+      saveLibrary();
+    }
   }
 
   function getBaseList() {
@@ -106,10 +132,41 @@ window.HV_STORE = (() => {
     saveLibrary();
   }
 
+  function addCustomDoc(doc) {
+    if (!doc?.id || docsById.has(doc.id)) return docsById.get(doc?.id) || null;
+    doc._searchBlob = `${doc.title} ${doc.series} ${doc.channel} ${doc.era} ${doc.category} ${doc.description}`.toLowerCase();
+    docs.unshift(doc);
+    docsById.set(doc.id, doc);
+    eraCounts.set(doc.era, (eraCounts.get(doc.era) || 0) + 1);
+    catCounts.set(doc.category, (catCounts.get(doc.category) || 0) + 1);
+    state.lib.customDocs = [doc, ...(state.lib.customDocs || []).filter((c) => c.id !== doc.id)];
+    saveLibrary();
+    return doc;
+  }
+
+  // Hydrate saved custom YouTube videos on boot
+  function hydrateCustomDocs() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.customDocs)) {
+        state.lib.customDocs = parsed.customDocs;
+        parsed.customDocs.forEach((d) => {
+          if (d?.id && !docsById.has(d.id)) {
+            d._searchBlob = `${d.title} ${d.series} ${d.channel} ${d.era} ${d.category} ${d.description}`.toLowerCase();
+            docs.unshift(d);
+            docsById.set(d.id, d);
+          }
+        });
+      }
+    } catch {}
+  }
+  hydrateCustomDocs();
   function recordHistory(id) {
     state.lib.history = [{ id, watchedAt: Date.now() }, ...state.lib.history.filter((h) => h.id !== id)];
     saveLibrary();
   }
 
-  return { docs, eras, enriched, docsById, eraCounts, catCounts, state, saveLibrary, getFilteredDocs, toggleWatchLater, toggleSaved, recordHistory };
+  return { docs, eras, enriched, docsById, eraCounts, catCounts, state, saveLibrary, saveProgress, addBookmark, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved, recordHistory };
 })();
