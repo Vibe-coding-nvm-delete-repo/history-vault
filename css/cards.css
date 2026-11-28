@@ -1,0 +1,217 @@
+/* Documentary Card */
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  contain: layout style paint;
+}
+
+.doc-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.doc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 200ms ease;
+}
+
+.doc-card:hover .doc-thumb img {
+  transform: scale(1.04);
+}
+
+.doc-thumb-scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 54%;
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 9, 12, 0.86) 100%);
+  pointer-events: none;
+}
+
+/* Glassmorphic Radial Rating Pill */
+.rating-ring-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 12, 18, 0.92);
+  pointer-events: none;
+}
+
+.rating-ring-svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+}
+
+.rating-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 2.6;
+}
+
+.rating-ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.rating-ring-pill.is-masterpiece .rating-ring-fg {
+  stroke: var(--accent-emerald);
+}
+
+.rating-ring-num {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.doc-thumb-duration {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(12, 12, 18, 0.86);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.doc-thumb-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.thumb-action-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 12, 18, 0.92);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.thumb-action-btn:hover,
+.thumb-action-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.doc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.doc-title-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.doc-title-btn:hover {
+  color: var(--accent);
+}
+
+.doc-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.doc-era-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--era-color, var(--accent));
+}
+
+.doc-takeaway {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.doc-schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.doc-schedule-select {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty-state {
+  padding: 56px 24px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.empty-title {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+}
+
