@@ -1,5 +1,5 @@
 window.HV_CUSTOM_YT = (() => {
-  const { addCustomDoc } = window.HV_STORE;
+  const { addCustomDoc, docsById } = window.HV_STORE;
   const PIPED_INSTANCES = [
     "https://api.piped.private.coffee",
     "https://pipedapi.kavin.rocks",
@@ -90,5 +90,54 @@ window.HV_CUSTOM_YT = (() => {
     }
   }
 
-  return { extractVideoId, makeCustomDoc, addByInput, searchYouTube };
+  function renderResults(els, items, onAdded) {
+    const frag = document.createDocumentFragment();
+    items.forEach((it) => {
+      const inLib = docsById.has(it.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "yt-result-card";
+      btn.innerHTML = `<img src="${it.thumbnail}" alt=""><div><div class="yt-result-title"></div><div class="yt-result-meta">${it.channel} • ${it.durationMin}m${inLib ? " • In Library" : ""}</div></div>`;
+      btn.querySelector(".yt-result-title").textContent = it.title;
+      btn.addEventListener("click", () => {
+        const doc = addCustomDoc(makeCustomDoc(it.id, it.title, it.channel, it.durationMin));
+        els.customYtModal.hidden = true;
+        onAdded(doc);
+      });
+      frag.appendChild(btn);
+    });
+    els.ytSearchResults.innerHTML = "";
+    els.ytSearchResults.appendChild(frag);
+  }
+
+  function bindModal(els, onAdded) {
+    els.openCustomYtBtn.addEventListener("click", () => { els.customYtModal.hidden = false; els.ytLinkInput.focus(); });
+    els.closeCustomYtBtn.addEventListener("click", () => { els.customYtModal.hidden = true; });
+    els.customYtModal.addEventListener("click", (e) => { if (e.target === els.customYtModal) els.customYtModal.hidden = true; });
+    els.ytLinkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const doc = await addByInput(els.ytLinkInput.value);
+        els.ytLinkInput.value = "";
+        els.customYtModal.hidden = true;
+        onAdded(doc);
+      } catch (err) { els.ytStatusMsg.hidden = false; els.ytStatusMsg.textContent = err.message; }
+    });
+    els.ytSearchForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = els.ytSearchInput.value.trim();
+      if (!q) return;
+      els.ytStatusMsg.hidden = false;
+      els.ytStatusMsg.textContent = "Searching YouTube...";
+      const items = await searchYouTube(q);
+      if (items.length === 0) {
+        els.ytStatusMsg.innerHTML = `Search mirrors busy — <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Open YouTube Search ↗</a> and paste the link above.`;
+        return;
+      }
+      els.ytStatusMsg.hidden = true;
+      renderResults(els, items, onAdded);
+    });
+  }
+
+  return { extractVideoId, makeCustomDoc, addByInput, searchYouTube, bindModal };
 })();

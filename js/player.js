@@ -148,11 +148,11 @@ window.HV_PLAYER = (() => {
     return p.sec;
   }
 
-  function mountOrLoad(videoId) {
+  function mountOrLoad(videoId, forcedStartSec = 0) {
     pendingVideoId = videoId;
     isPlaying = true;
     syncUI();
-    const startSeconds = getResumeSeconds(videoId);
+    const startSeconds = forcedStartSec > 0 ? Math.floor(forcedStartSec) : getResumeSeconds(videoId);
     if (ytPlayer?.loadVideoById) {
       ytPlayer.loadVideoById({ videoId, startSeconds, suggestedQuality: "hd1080" });
       applyPrefs();

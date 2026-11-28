@@ -13,9 +13,11 @@ const FILES = [
   "css/sidebar.css",
   "css/timeline.css",
   "js/constants.js",
+  "js/router.js",
   "js/store.js",
   "js/player.js",
   "js/render.js",
+  "js/clips.js",
   "js/custom-yt.js",
   "js/main.js",
 ];

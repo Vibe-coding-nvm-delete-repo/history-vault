@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>History Vault</title>
+  <script>
+    (function () {
+      var l = window.location;
+      var base = l.pathname.indexOf("/history-vault") === 0 ? "/history-vault/" : "/";
+      var slug = l.pathname.slice(base.length).replace(/^\/+|\/+$/g, "");
+      var qs = new URLSearchParams(l.search);
+      if (slug) qs.set("p", slug);
+      var qStr = qs.toString();
+      l.replace(l.origin + base + (qStr ? "?" + qStr : "") + l.hash);
+    })();
+  </script>
+</head>
+<body></body>
+</html>

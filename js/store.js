@@ -5,11 +5,22 @@ window.HV_STORE = (() => {
   const STORAGE_KEY = "history_vault_library_v2";
 
   const docsById = new Map();
+  const docsBySlug = new Map();
   const eraCounts = new Map();
   const catCounts = new Map();
+
+  function assignSlug(d) {
+    const base = window.HV_ROUTER ? window.HV_ROUTER.slugify(d.title) : d.id;
+    let slug = base;
+    if (docsBySlug.has(slug) && docsBySlug.get(slug).id !== d.id) slug = `${base}-${d.id.slice(0, 4)}`;
+    d._slug = slug;
+    docsBySlug.set(slug, d);
+  }
+
   for (const d of docs) {
     d._searchBlob = `${d.title} ${d.series} ${d.channel || ""} ${d.era} ${d.category} ${d.description}`.toLowerCase();
     docsById.set(d.id, d);
+    assignSlug(d);
     eraCounts.set(d.era, (eraCounts.get(d.era) || 0) + 1);
     catCounts.set(d.category, (catCounts.get(d.category) || 0) + 1);
   }
@@ -74,7 +85,7 @@ window.HV_STORE = (() => {
     const list = Array.isArray(state.lib.bookmarks[id]) ? state.lib.bookmarks[id] : [];
     const t = Math.floor(sec);
     if (!list.some((b) => Math.abs(b.sec - t) < 3)) {
-      list.push({ sec: t, label: label || "Saved moment" });
+      list.push({ sec: t, label: label || "Saved moment", createdAt: Date.now() });
       list.sort((a, b) => a.sec - b.sec);
       state.lib.bookmarks[id] = list;
       saveLibrary();
@@ -147,16 +158,37 @@ window.HV_STORE = (() => {
     saveLibrary();
   }
 
+  function getAllClips() {
+    const out = [];
+    for (const [docId, list] of Object.entries(state.lib.bookmarks || {})) {
+      const doc = docsById.get(docId);
+      if (!doc || !Array.isArray(list)) continue;
+      list.forEach((b) => out.push({ doc, sec: b.sec, label: b.label, createdAt: b.createdAt || 0 }));
+    }
+    return out.sort((a, b) => b.createdAt - a.createdAt || a.sec - b.sec);
+  }
+
   function addCustomDoc(doc) {
     if (!doc?.id || docsById.has(doc.id)) return docsById.get(doc?.id) || null;
     doc._searchBlob = `${doc.title} ${doc.series} ${doc.channel} ${doc.era} ${doc.category} ${doc.description}`.toLowerCase();
     docs.unshift(doc);
     docsById.set(doc.id, doc);
+    assignSlug(doc);
     eraCounts.set(doc.era, (eraCounts.get(doc.era) || 0) + 1);
     catCounts.set(doc.category, (catCounts.get(doc.category) || 0) + 1);
     state.lib.customDocs = [doc, ...(state.lib.customDocs || []).filter((c) => c.id !== doc.id)];
     saveLibrary();
     return doc;
+  }
+
+  function removeCustomDoc(id) {
+    const idx = docs.findIndex((d) => d.id === id && d._isCustom);
+    if (idx === -1) return;
+    const [removed] = docs.splice(idx, 1);
+    docsById.delete(id);
+    docsBySlug.delete(removed._slug);
+    state.lib.customDocs = (state.lib.customDocs || []).filter((c) => c.id !== id);
+    saveLibrary();
   }
 
   // Hydrate saved custom YouTube videos on boot
@@ -173,6 +205,7 @@ window.HV_STORE = (() => {
             d._searchBlob = `${d.title} ${d.series} ${d.channel} ${d.era} ${d.category} ${d.description}`.toLowerCase();
             docs.unshift(d);
             docsById.set(d.id, d);
+            assignSlug(d);
             eraCounts.set(d.era, (eraCounts.get(d.era) || 0) + 1);
             catCounts.set(d.category, (catCounts.get(d.category) || 0) + 1);
           }
@@ -186,5 +219,5 @@ window.HV_STORE = (() => {
     saveLibrary();
   }
 
-  return { docs, eras, enriched, docsById, eraCounts, catCounts, state, saveLibrary, saveProgress, addBookmark, updateBookmarkNote, removeBookmark, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved, recordHistory };
+  return { docs, eras, enriched, docsById, docsBySlug, eraCounts, catCounts, state, saveLibrary, saveProgress, addBookmark, updateBookmarkNote, removeBookmark, getAllClips, addCustomDoc, removeCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved, recordHistory };
 })();

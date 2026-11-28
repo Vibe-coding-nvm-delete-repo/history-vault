@@ -48,6 +48,11 @@
           <span>History</span>
           <span id="historyCount" class="count-pill">0</span>
         </button>
+        <button class="lib-tab" data-view="clips" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Clips</span>
+          <span id="clipsCount" class="count-pill">0</span>
+        </button>
       </nav>
 
       <div class="search-wrap">
@@ -178,6 +183,7 @@
       </div>
       <div id="catalogGrid" class="catalog-grid"></div>
       <div id="worldTimelineView" class="world-timeline" hidden></div>
+      <div id="clipsView" class="clips-grid" hidden></div>
       <div id="emptyState" class="empty-state" hidden>
         <p id="emptyTitle" class="empty-title">No documentaries match your filter.</p>
         <button id="resetFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>
@@ -278,6 +284,9 @@
               <p id="theaterMeta" class="theater-meta"></p>
             </div>
             <div class="player-buttons">
+              <button id="theaterPrevBtn" class="btn btn-secondary btn-sm" type="button" title="Previous video">← Prev</button>
+              <button id="theaterNextBtn" class="btn btn-secondary btn-sm" type="button" title="Next video">Next →</button>
+              <button id="theaterShareBtn" class="btn btn-secondary btn-sm" type="button">Copy Link</button>
               <button id="theaterLaterBtn" class="btn btn-secondary btn-sm" type="button">Watch Later</button>
               <button id="theaterSaveBtn" class="btn btn-secondary btn-sm" type="button">Save</button>
               <a id="theaterYtLink" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">
@@ -354,9 +363,11 @@
   <script src="data.js"></script>
   <script src="enriched-data.js"></script>
   <script src="js/constants.js"></script>
+  <script src="js/router.js"></script>
   <script src="js/store.js"></script>
   <script src="js/player.js"></script>
   <script src="js/render.js"></script>
+  <script src="js/clips.js"></script>
   <script src="js/custom-yt.js"></script>
   <script src="js/main.js"></script>
 </body>

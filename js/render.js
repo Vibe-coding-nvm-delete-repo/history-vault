@@ -325,14 +325,15 @@ window.HV_RENDER = (() => {
     els.upNextList.appendChild(qFrag);
   }
 
-  function openTheater(els, id, updateCountsFn) {
+  function openTheater(els, id, updateCountsFn, opts = {}) {
     const doc = docsById.get(id);
     if (!doc) return;
     state.activeDocId = id;
     recordHistory(id);
     updateCountsFn();
     els.fileProtocolWarn.hidden = window.location.protocol !== "file:";
-    player.mountOrLoad(id);
+    player.mountOrLoad(id, opts.startSec || 0);
+    if (!opts.skipPush) window.HV_ROUTER?.pushVideoUrl(doc, opts.startSec || 0);
 
     els.theaterRating.textContent = `★ ${doc.rating.toFixed(1)} / 10`;
     els.theaterEraChip.textContent = doc.era;
@@ -348,6 +349,9 @@ window.HV_RENDER = (() => {
     updateTheaterButtons(els, id);
     els.theaterLaterBtn.onclick = () => { toggleWatchLater(id); updateTheaterButtons(els, id); updateCountsFn(); };
     els.theaterSaveBtn.onclick = () => { toggleSaved(id); updateTheaterButtons(els, id); updateCountsFn(); };
+    if (els.theaterShareBtn && window.HV_ROUTER && window.HV_CLIPS) {
+      els.theaterShareBtn.onclick = () => window.HV_CLIPS.copyText(window.HV_ROUTER.buildVideoUrl(doc), els.theaterShareBtn);
+    }
 
     const barFrag = document.createDocumentFragment();
     [["Historical Depth", doc.scores.depth], ["Storytelling", doc.scores.storytelling], ["Production", doc.scores.production], ["Rewatchability", doc.scores.rewatch]].forEach(([lbl, val]) => {

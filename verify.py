@@ -165,6 +165,23 @@ try:
         page.keyboard.press("Escape")
         page.wait_for_function("() => document.getElementById('theaterModal').hidden === true")
         assert page.text_content("#historyCount").strip() == "1"
+        assert page.text_content("#clipsCount").strip() == "1", "Clips count did not update"
+        assert page.evaluate("() => window.location.pathname") == "/", "URL did not reset on close"
+
+        # Clips History view check
+        page.click(".lib-tab[data-view='clips']")
+        page.wait_for_selector("#clipsView:not([hidden])")
+        assert page.locator("#clipsView .clip-card").count() == 1, "Clip card missing in Clips tab"
+
+        # Direct per-video URL deep-link check
+        origin = page.evaluate("() => window.location.origin")
+        page.goto(f"{origin}/13-the-assyrians-empire-of-iron?t=45", wait_until="domcontentloaded")
+        page.wait_for_selector("#theaterModal:not([hidden])")
+        assert "Assyrians" in page.text_content("#theaterTitle"), "Deep-link slug did not open theater"
+        page.click("#theaterNextBtn")
+        assert page.evaluate("() => window.location.pathname") != "/13-the-assyrians-empire-of-iron", "Next button did not step"
+        page.keyboard.press("Escape")
+        page.wait_for_function("() => document.getElementById('theaterModal').hidden === true")
 
         # Desktop World Timeline tab check
         page.click(".lib-tab[data-view='timeline']")

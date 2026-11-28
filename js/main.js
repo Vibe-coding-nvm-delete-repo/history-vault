@@ -1,9 +1,11 @@
 (() => {
   const { ERA_COLORS, ICONS, SORT_OPTIONS } = window.HV_CONSTANTS;
-  const { docs, eras, docsById, eraCounts, catCounts, state, saveLibrary, addBookmark, updateBookmarkNote, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved } = window.HV_STORE;
+  const { docs, eras, docsById, docsBySlug, eraCounts, catCounts, state, saveLibrary, addBookmark, updateBookmarkNote, getAllClips, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved } = window.HV_STORE;
   const player = window.HV_PLAYER;
   const ui = window.HV_RENDER;
   const customYt = window.HV_CUSTOM_YT;
+  const router = window.HV_ROUTER;
+  const clipsUi = window.HV_CLIPS;
 
   const els = {
     brandHome: document.getElementById("brandHome"),
@@ -11,6 +13,7 @@
     watchLaterCount: document.getElementById("watchLaterCount"),
     savedCount: document.getElementById("savedCount"),
     historyCount: document.getElementById("historyCount"),
+    clipsCount: document.getElementById("clipsCount"),
     searchInput: document.getElementById("searchInput"),
     heroSection: document.getElementById("heroSection"),
     heroImg: document.getElementById("heroImg"),
@@ -41,6 +44,7 @@
     clearHistoryBtn: document.getElementById("clearHistoryBtn"),
     catalogGrid: document.getElementById("catalogGrid"),
     worldTimelineView: document.getElementById("worldTimelineView"),
+    clipsView: document.getElementById("clipsView"),
     emptyState: document.getElementById("emptyState"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
     theaterModal: document.getElementById("theaterModal"),
@@ -53,6 +57,9 @@
     theaterMeta: document.getElementById("theaterMeta"),
     theaterLaterBtn: document.getElementById("theaterLaterBtn"),
     theaterSaveBtn: document.getElementById("theaterSaveBtn"),
+    theaterShareBtn: document.getElementById("theaterShareBtn"),
+    theaterPrevBtn: document.getElementById("theaterPrevBtn"),
+    theaterNextBtn: document.getElementById("theaterNextBtn"),
     theaterYtLink: document.getElementById("theaterYtLink"),
     theaterScoreBig: document.getElementById("theaterScoreBig"),
     theaterReason: document.getElementById("theaterReason"),
@@ -102,6 +109,7 @@
     els.watchLaterCount.textContent = String(Object.keys(state.lib.watchLater).filter((id) => docsById.has(id)).length);
     els.savedCount.textContent = String([...state.lib.saved].filter((id) => docsById.has(id)).length);
     els.historyCount.textContent = String(state.lib.history.filter((h) => docsById.has(h.id)).length);
+    els.clipsCount.textContent = String(getAllClips().length);
   }
 
   const dropdownBuilt = new Set();
@@ -240,6 +248,7 @@
 
   function renderBrowseGrid(showTopRail, topIds) {
     els.worldTimelineView.hidden = true;
+    els.clipsView.hidden = true;
     els.catalogGrid.hidden = false;
     const filtered = getFilteredDocs().filter((d) => !showTopRail || !topIds.has(d.id));
     els.catalogHeading.textContent = getBrowseHeading(showTopRail);
@@ -270,8 +279,18 @@
     const showTopRail = state.view === "browse" && !hasActiveFilter() && state.sort === "rating";
     const topIds = renderTopRail(showTopRail);
 
+    if (state.view === "clips") {
+      els.catalogGrid.hidden = true;
+      els.worldTimelineView.hidden = true;
+      els.clipsView.hidden = false;
+      const n = clipsUi.renderClipsView(els.clipsView, els.emptyState, (id, sec) => ui.openTheater(els, id, updateCounts, { startSec: sec }), render);
+      els.catalogHeading.textContent = "Saved Clips & Moments";
+      els.catalogCount.textContent = `${n} ${n === 1 ? "clip" : "clips"}`;
+      return;
+    }
     if (state.view === "timeline") {
       els.catalogGrid.hidden = true;
+      els.clipsView.hidden = true;
       els.worldTimelineView.hidden = false;
       const { totalShown, shownEras } = ui.renderWorldTimeline(els);
       els.catalogHeading.textContent = "World History Branched Timeline (10,000 BCE – Present)";
@@ -308,16 +327,19 @@
     player.stopPlayback();
     els.theaterModal.hidden = true;
     if (els.bookmarkNoteBar) els.bookmarkNoteBar.hidden = true;
+    router.clearVideoUrl();
     document.body.classList.remove("theater-open");
     document.body.style.overflow = "";
     document.querySelectorAll(".doc-card").forEach((c) => ui.syncCardResume(c, c.dataset.id));
-    if (state.view === "history") render();
+    updateCounts();
+    if (state.view === "history" || state.view === "clips") render();
   }
 
   function bookmarkCurrentMoment() {
     if (!state.activeDocId) return;
     lastBookmarkSec = addBookmark(state.activeDocId, player.getCurrentTimeSafe(), els.liveChapterLabel.textContent);
     ui.renderBookmarks(els, state.activeDocId);
+    updateCounts();
     if (!els.bookmarkNoteBar || lastBookmarkSec === null) return;
     els.bookmarkNoteBar.hidden = false;
     els.bookmarkNoteInput.value = "";
@@ -386,58 +408,9 @@
     if (nextId) ui.openTheater(els, nextId, updateCounts);
   }
 
-  function renderYtResults(items) {
-    const frag = document.createDocumentFragment();
-    items.forEach((it) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "yt-result-card";
-      btn.innerHTML = `<img src="${it.thumbnail}" alt=""><div><div class="yt-result-title"></div><div class="yt-result-meta">${it.channel} • ${it.durationMin}m</div></div>`;
-      btn.querySelector(".yt-result-title").textContent = it.title;
-      btn.addEventListener("click", () => {
-        const doc = addCustomDoc(customYt.makeCustomDoc(it.id, it.title, it.channel, it.durationMin));
-        els.customYtModal.hidden = true;
-        render();
-        if (doc) ui.openTheater(els, doc.id, updateCounts);
-      });
-      frag.appendChild(btn);
-    });
-    els.ytSearchResults.innerHTML = "";
-    els.ytSearchResults.appendChild(frag);
-  }
-
   // Event Wiring
   player.bindControls(els, playNextInQueue);
-  els.openCustomYtBtn.addEventListener("click", () => { els.customYtModal.hidden = false; els.ytLinkInput.focus(); });
-  els.closeCustomYtBtn.addEventListener("click", () => { els.customYtModal.hidden = true; });
-  els.customYtModal.addEventListener("click", (e) => { if (e.target === els.customYtModal) els.customYtModal.hidden = true; });
-  els.ytLinkForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    try {
-      const doc = await customYt.addByInput(els.ytLinkInput.value);
-      els.ytLinkInput.value = "";
-      els.customYtModal.hidden = true;
-      render();
-      if (doc) ui.openTheater(els, doc.id, updateCounts);
-    } catch (err) {
-      els.ytStatusMsg.hidden = false;
-      els.ytStatusMsg.textContent = err.message;
-    }
-  });
-  els.ytSearchForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const q = els.ytSearchInput.value.trim();
-    if (!q) return;
-    els.ytStatusMsg.hidden = false;
-    els.ytStatusMsg.textContent = "Searching YouTube...";
-    const items = await customYt.searchYouTube(q);
-    if (items.length === 0) {
-      els.ytStatusMsg.innerHTML = `Search mirrors busy — <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Open YouTube Search ↗</a> and paste the link above.`;
-      return;
-    }
-    els.ytStatusMsg.hidden = true;
-    renderYtResults(items);
-  });
+  customYt.bindModal(els, (doc) => { render(); if (doc) ui.openTheater(els, doc.id, updateCounts); });
   setupDropdown(els.eraDropdown);
   setupDropdown(els.categoryDropdown);
   setupDropdown(els.sortDropdown);
@@ -490,7 +463,24 @@
   els.closeTheaterBtn.addEventListener("click", closeTheater);
   els.theaterModal.addEventListener("click", (e) => { if (e.target === els.theaterModal) closeTheater(); });
 
+  function stepTheater(dir) {
+    const list = getFilteredDocs();
+    const idx = list.findIndex((d) => d.id === state.activeDocId);
+    const next = list[(idx + dir + list.length) % list.length];
+    if (next) ui.openTheater(els, next.id, updateCounts);
+  }
+  els.theaterPrevBtn?.addEventListener("click", () => stepTheater(-1));
+  els.theaterNextBtn?.addEventListener("click", () => stepTheater(1));
+  window.addEventListener("popstate", () => {
+    const r = router.parseRoute();
+    const d = r.slug ? docsBySlug.get(r.slug) : null;
+    d ? ui.openTheater(els, d.id, updateCounts, { startSec: r.startSec, skipPush: true }) : (!els.theaterModal.hidden && closeTheater());
+  });
+
   render();
+  const initRoute = router.parseRoute();
+  const initDoc = initRoute.slug ? docsBySlug.get(initRoute.slug) : null;
+  if (initDoc) ui.openTheater(els, initDoc.id, updateCounts, { startSec: initRoute.startSec, skipPush: true });
   // Pre-build World Timeline during idle time so switching to it is instant (<5ms)
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
   idle(() => ui.renderWorldTimeline(els));
