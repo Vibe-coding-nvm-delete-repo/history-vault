@@ -211,10 +211,10 @@ window.HV_PLAYER = (() => {
   function cycleSleepTimer() {
     if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
     sleepMins = sleepMins === 0 ? 30 : sleepMins === 30 ? 60 : 0;
-    els.ctrlSleepBtn.textContent = sleepMins ? `${sleepMins}m` : "Off";
+    els.ctrlSleepBtn.textContent = sleepMins ? `⏱ ${sleepMins}m` : "⏱ Off";
     els.ctrlSleepBtn.classList.toggle("is-active", sleepMins > 0);
     if (sleepMins > 0) {
-      sleepTimerId = setTimeout(() => { isPlaying = false; syncUI(); ytPlayer?.pauseVideo?.(); sleepMins = 0; els.ctrlSleepBtn.textContent = "Off"; els.ctrlSleepBtn.classList.remove("is-active"); }, sleepMins * 60000);
+      sleepTimerId = setTimeout(() => { isPlaying = false; syncUI(); ytPlayer?.pauseVideo?.(); sleepMins = 0; els.ctrlSleepBtn.textContent = "⏱ Off"; els.ctrlSleepBtn.classList.remove("is-active"); }, sleepMins * 60000);
     }
   }
 

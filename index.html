@@ -215,7 +215,7 @@
           <div class="custom-controls" id="customControls" aria-label="Video playback controls">
             <div class="scrub-wrap" id="scrubWrap" role="slider" aria-label="Seek video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
               <div class="scrub-track">
-                <div id="liveProgressFill" class="scrub-fill" style="width: 0%"></div>
+                <div id="liveProgressFill" class="scrub-fill"></div>
                 <div id="scrubThumb" class="scrub-thumb" style="left: 0%"></div>
               </div>
               <div class="scrub-chapter-row">
@@ -263,7 +263,7 @@
                 <button id="ctrlCinemaBtn" class="ctrl-btn" type="button" aria-label="Lights-out Cinema Mode (C)" title="Lights-Out Cinema Mode (C)">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/></svg>
                 </button>
-                <button id="ctrlSleepBtn" class="ctrl-btn ctrl-btn--text" type="button" aria-label="Sleep Timer" title="Sleep Timer">Off</button>
+                <button id="ctrlSleepBtn" class="ctrl-btn ctrl-btn--text" type="button" aria-label="Sleep Timer" title="Sleep Timer">⏱ Off</button>
                 <button id="ctrlAutoBtn" class="ctrl-btn ctrl-btn--text is-active" type="button" aria-label="Auto-Play Next" title="Auto-Play Next">Auto</button>
                 <button id="ctrlFsBtn" class="ctrl-btn" type="button" aria-label="Fullscreen (F)" title="Fullscreen (F)">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
@@ -307,6 +307,10 @@
 
           <div id="panelTimeline" class="sidebar-panel">
             <p id="theaterSummary" class="theater-summary"></p>
+            <form id="bookmarkNoteBar" class="bookmark-note-bar" hidden>
+              <input id="bookmarkNoteInput" class="yt-input" type="text" placeholder="Quick note for this timestamp (Enter)..." aria-label="Bookmark note">
+              <button class="btn btn-primary btn-sm" type="submit">Save</button>
+            </form>
             <div id="bookmarkList" class="bookmark-list" hidden></div>
             <div id="chapterList" class="chapter-list"></div>
           </div>

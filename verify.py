@@ -142,13 +142,19 @@ try:
         page.dispatch_event("#ctrlVolumeSlider", "input")
         assert page.text_content("#ctrlVolPct").strip() == "65%"
         page.click("#ctrlPlayBtn")
+        fill_w = page.evaluate("() => parseFloat(getComputedStyle(document.getElementById('liveProgressFill')).width)")
+        assert fill_w > 50, f"Scrub fill width collapsed: {fill_w}"
         page.click("#ctrlBookmarkBtn")
         assert page.locator("#bookmarkList .bookmark-chip").count() == 1, "Bookmark chip not added"
+        assert page.locator("#bookmarkNoteBar:not([hidden])").count() == 1, "Bookmark note bar not shown"
+        page.fill("#bookmarkNoteInput", "Key turning point")
+        page.press("#bookmarkNoteInput", "Enter")
+        assert "Key turning point" in page.text_content("#bookmarkList .bookmark-chip"), "Bookmark note not saved"
         page.click("#ctrlCinemaBtn")
         assert page.locator("#theaterModal.is-cinema").count() == 1, "Cinema mode not toggled"
         page.click("#ctrlCinemaBtn")
         page.click("#ctrlSleepBtn")
-        assert page.text_content("#ctrlSleepBtn").strip() == "30m", "Sleep timer did not cycle"
+        assert "30m" in page.text_content("#ctrlSleepBtn").strip(), "Sleep timer did not cycle"
         page.screenshot(path=os.path.join(QA_DIR, "desktop-theater.png"), full_page=False)
 
         # Switch to Comments tab & verify top YouTube comments (or empty state)

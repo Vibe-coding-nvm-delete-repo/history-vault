@@ -1,6 +1,6 @@
 (() => {
   const { ERA_COLORS, ICONS, SORT_OPTIONS } = window.HV_CONSTANTS;
-  const { docs, eras, docsById, eraCounts, catCounts, state, saveLibrary, addBookmark, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved } = window.HV_STORE;
+  const { docs, eras, docsById, eraCounts, catCounts, state, saveLibrary, addBookmark, updateBookmarkNote, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved } = window.HV_STORE;
   const player = window.HV_PLAYER;
   const ui = window.HV_RENDER;
   const customYt = window.HV_CUSTOM_YT;
@@ -196,7 +196,7 @@
   }
 
   function renderHero() {
-    const featured = docs[0];
+    const featured = docs.find((d) => !d._isCustom) || docs[0];
     if (!featured) return;
     els.heroSection.hidden = state.view !== "browse" || hasActiveFilter();
     if (els.heroSection.hidden) return;
@@ -302,19 +302,26 @@
     }
   }
 
+  let lastBookmarkSec = null;
   function closeTheater() {
     state.activeDocId = null;
     player.stopPlayback();
     els.theaterModal.hidden = true;
+    if (els.bookmarkNoteBar) els.bookmarkNoteBar.hidden = true;
     document.body.classList.remove("theater-open");
     document.body.style.overflow = "";
+    document.querySelectorAll(".doc-card").forEach((c) => ui.syncCardResume(c, c.dataset.id));
     if (state.view === "history") render();
   }
 
   function bookmarkCurrentMoment() {
     if (!state.activeDocId) return;
-    addBookmark(state.activeDocId, player.getCurrentTimeSafe(), els.liveChapterLabel.textContent);
+    lastBookmarkSec = addBookmark(state.activeDocId, player.getCurrentTimeSafe(), els.liveChapterLabel.textContent);
     ui.renderBookmarks(els, state.activeDocId);
+    if (!els.bookmarkNoteBar || lastBookmarkSec === null) return;
+    els.bookmarkNoteBar.hidden = false;
+    els.bookmarkNoteInput.value = "";
+    els.bookmarkNoteInput.focus();
   }
 
   function toggleCinemaMode() {
@@ -347,12 +354,17 @@
     }
   }
 
+  function handleEscape() {
+    if (els.bookmarkNoteBar && !els.bookmarkNoteBar.hidden) { els.bookmarkNoteBar.hidden = true; return; }
+    if (!els.customYtModal.hidden) { els.customYtModal.hidden = true; return; }
+    state.openDropdown ? closeAllDropdowns() : (!els.theaterModal.hidden && closeTheater());
+  }
+
   function handleKeydown(e) {
-    if (e.key === "Escape") {
-      state.openDropdown ? closeAllDropdowns() : (!els.theaterModal.hidden && closeTheater());
-    } else if (!els.theaterModal.hidden && document.activeElement !== els.searchInput) {
-      handleTheaterKey(e);
-    } else if (e.key === "/" && document.activeElement !== els.searchInput && els.theaterModal.hidden) {
+    const isTyping = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+    if (e.key === "Escape") { handleEscape(); return; }
+    if (!els.theaterModal.hidden && !isTyping) { handleTheaterKey(e); return; }
+    if (e.key === "/" && !isTyping && els.theaterModal.hidden && els.customYtModal.hidden) {
       e.preventDefault();
       els.searchInput.focus();
     }
@@ -443,6 +455,13 @@
   });
   els.ctrlBookmarkBtn.addEventListener("click", bookmarkCurrentMoment);
   els.ctrlCinemaBtn.addEventListener("click", toggleCinemaMode);
+  els.bookmarkNoteBar = document.getElementById("bookmarkNoteBar");
+  els.bookmarkNoteInput = document.getElementById("bookmarkNoteInput");
+  els.bookmarkNoteBar?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (state.activeDocId && lastBookmarkSec !== null) { updateBookmarkNote(state.activeDocId, lastBookmarkSec, els.bookmarkNoteInput.value); ui.renderBookmarks(els, state.activeDocId); }
+    els.bookmarkNoteBar.hidden = true;
+  });
   els.catalogGrid.addEventListener("change", (e) => {
     const sel = e.target.closest(".doc-schedule-select");
     const card = e.target.closest(".doc-card");

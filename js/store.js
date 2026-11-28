@@ -70,7 +70,7 @@ window.HV_STORE = (() => {
   }
 
   function addBookmark(id, sec, label) {
-    if (!id) return;
+    if (!id) return null;
     const list = Array.isArray(state.lib.bookmarks[id]) ? state.lib.bookmarks[id] : [];
     const t = Math.floor(sec);
     if (!list.some((b) => Math.abs(b.sec - t) < 3)) {
@@ -79,6 +79,21 @@ window.HV_STORE = (() => {
       state.lib.bookmarks[id] = list;
       saveLibrary();
     }
+    return t;
+  }
+
+  function updateBookmarkNote(id, sec, note) {
+    const list = state.lib.bookmarks[id];
+    if (!Array.isArray(list)) return;
+    const item = list.find((b) => Math.abs(b.sec - sec) < 3);
+    if (item && note.trim()) { item.label = note.trim(); saveLibrary(); }
+  }
+
+  function removeBookmark(id, sec) {
+    const list = state.lib.bookmarks[id];
+    if (!Array.isArray(list)) return;
+    state.lib.bookmarks[id] = list.filter((b) => b.sec !== sec);
+    saveLibrary();
   }
 
   function getBaseList() {
@@ -154,9 +169,12 @@ window.HV_STORE = (() => {
         state.lib.customDocs = parsed.customDocs;
         parsed.customDocs.forEach((d) => {
           if (d?.id && !docsById.has(d.id)) {
+            d._isCustom = true;
             d._searchBlob = `${d.title} ${d.series} ${d.channel} ${d.era} ${d.category} ${d.description}`.toLowerCase();
             docs.unshift(d);
             docsById.set(d.id, d);
+            eraCounts.set(d.era, (eraCounts.get(d.era) || 0) + 1);
+            catCounts.set(d.category, (catCounts.get(d.category) || 0) + 1);
           }
         });
       }
@@ -168,5 +186,5 @@ window.HV_STORE = (() => {
     saveLibrary();
   }
 
-  return { docs, eras, enriched, docsById, eraCounts, catCounts, state, saveLibrary, saveProgress, addBookmark, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved, recordHistory };
+  return { docs, eras, enriched, docsById, eraCounts, catCounts, state, saveLibrary, saveProgress, addBookmark, updateBookmarkNote, removeBookmark, addCustomDoc, getFilteredDocs, toggleWatchLater, toggleSaved, recordHistory };
 })();

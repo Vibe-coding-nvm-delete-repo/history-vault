@@ -130,14 +130,14 @@ window.HV_RENDER = (() => {
     if (!thumb) return;
     let track = thumb.querySelector(".card-resume-track");
     if (!p || p.sec < 12) { track?.remove(); return; }
-    const pct = Math.min(100, Math.round((p.sec / Math.max(1, p.dur)) * 100));
+    const ratio = Math.min(1, p.sec / Math.max(1, p.dur));
     if (!track) {
       track = document.createElement("div");
       track.className = "card-resume-track";
       track.innerHTML = '<div class="card-resume-fill"></div>';
       thumb.appendChild(track);
     }
-    track.firstElementChild.style.width = `${pct}%`;
+    track.firstElementChild.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 
   function getOrCreateCard(doc, opts = {}) {
@@ -242,18 +242,28 @@ window.HV_RENDER = (() => {
     els.theaterSaveBtn.classList.toggle("is-active", isSaved);
   }
 
-  function renderBookmarks(els, docId) {
+  function renderBookmarks(els, docId, onRemove) {
     const list = state.lib.bookmarks[docId] || [];
     els.bookmarkList.hidden = list.length === 0;
     if (list.length === 0) { els.bookmarkList.innerHTML = ""; return; }
     const frag = document.createDocumentFragment();
     list.forEach((b) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "bookmark-chip";
-      btn.innerHTML = `<span>★ ${formatTimestamp(b.sec)}</span><span>${b.label}</span>`;
-      btn.addEventListener("click", () => player.seek(b.sec));
-      frag.appendChild(btn);
+      const row = document.createElement("div");
+      row.className = "bookmark-chip";
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.className = "bookmark-jump-btn";
+      jump.innerHTML = `<span>★ ${formatTimestamp(b.sec)}</span><span></span>`;
+      jump.lastElementChild.textContent = b.label;
+      jump.addEventListener("click", () => player.seek(b.sec));
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "bookmark-del-btn";
+      del.setAttribute("aria-label", "Delete bookmark");
+      del.textContent = "×";
+      del.addEventListener("click", () => { window.HV_STORE.removeBookmark(docId, b.sec); renderBookmarks(els, docId, onRemove); });
+      row.append(jump, del);
+      frag.appendChild(row);
     });
     els.bookmarkList.innerHTML = "";
     els.bookmarkList.appendChild(frag);
@@ -362,5 +372,5 @@ window.HV_RENDER = (() => {
     els.closeTheaterBtn.focus();
   }
 
-  return { getOrCreateCard, syncCardButtons, renderBookmarks, renderWorldTimeline, openTheater };
+  return { getOrCreateCard, syncCardButtons, syncCardResume, renderBookmarks, renderWorldTimeline, openTheater };
 })();

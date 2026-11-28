@@ -1,9 +1,9 @@
 window.HV_CUSTOM_YT = (() => {
   const { addCustomDoc } = window.HV_STORE;
   const PIPED_INSTANCES = [
+    "https://api.piped.private.coffee",
     "https://pipedapi.kavin.rocks",
     "https://pipedapi.adminforge.de",
-    "https://api.piped.private.coffee",
   ];
 
   function extractVideoId(input) {
@@ -35,6 +35,7 @@ window.HV_CUSTOM_YT = (() => {
       embedUrl: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`,
       thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
       fallbackThumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      _isCustom: true,
     };
   }
 
@@ -71,18 +72,22 @@ window.HV_CUSTOM_YT = (() => {
       .filter((x) => x.id);
   }
 
+  async function fetchPiped(host, q) {
+    const res = await fetch(`${host}/search?q=${q}&filter=videos`, { signal: AbortSignal.timeout(4500) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const json = await res.json();
+    const mapped = mapPipedItems(json.items);
+    if (mapped.length === 0) throw new Error("Empty");
+    return mapped;
+  }
+
   async function searchYouTube(query) {
     const q = encodeURIComponent(query.trim());
-    for (const host of PIPED_INSTANCES) {
-      try {
-        const res = await fetch(`${host}/search?q=${q}&filter=videos`, { signal: AbortSignal.timeout(4500) });
-        if (!res.ok) continue;
-        const json = await res.json();
-        const mapped = mapPipedItems(json.items);
-        if (mapped.length > 0) return mapped;
-      } catch {}
+    try {
+      return await Promise.any(PIPED_INSTANCES.map((host) => fetchPiped(host, q)));
+    } catch {
+      return [];
     }
-    return [];
   }
 
   return { extractVideoId, makeCustomDoc, addByInput, searchYouTube };

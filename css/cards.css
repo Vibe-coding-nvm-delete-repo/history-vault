@@ -114,9 +114,11 @@
 }
 
 .card-resume-fill {
+  width: 100%;
   height: 100%;
   background: var(--accent);
   transform-origin: left;
+  transform: scaleX(0);
 }
 
 .doc-thumb-actions {
