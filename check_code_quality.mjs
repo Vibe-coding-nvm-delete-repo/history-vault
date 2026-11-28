@@ -19,6 +19,7 @@ const FILES = [
   "js/player.js",
   "js/render.js",
   "js/clips.js",
+  "js/extras.js",
   "js/custom-yt.js",
   "js/main.js",
 ];

@@ -129,7 +129,12 @@ window.HV_RENDER = (() => {
     const thumb = card.querySelector(".doc-thumb");
     if (!thumb) return;
     let track = thumb.querySelector(".card-resume-track");
-    if (!p || p.sec < 12) { track?.remove(); return; }
+    let pill = thumb.querySelector(".card-status-pill");
+    const finished = p && p.sec >= p.dur - 20;
+    const inProgress = p && p.sec >= 12 && !finished;
+    if (!inProgress && !finished) { track?.remove(); pill?.remove(); return; }
+    if (!pill) { pill = document.createElement("span"); pill.className = "card-status-pill"; thumb.appendChild(pill); }
+    pill.textContent = finished ? "✓ Watched" : `Resume ${formatTimestamp(p.sec)}`;
     const ratio = Math.min(1, p.sec / Math.max(1, p.dur));
     if (!track) {
       track = document.createElement("div");

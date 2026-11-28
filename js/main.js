@@ -277,6 +277,7 @@
     els.sortDropdown.hidden = state.view === "timeline";
 
     const showTopRail = state.view === "browse" && !hasActiveFilter() && state.sort === "rating";
+    window.HV_EXTRAS?.renderContinueWatching(document.getElementById("continueSection"), document.getElementById("continueRail"), showTopRail, (d) => ui.getOrCreateCard(d));
     const topIds = renderTopRail(showTopRail);
 
     if (state.view === "clips") {
@@ -331,6 +332,7 @@
     document.body.classList.remove("theater-open");
     document.body.style.overflow = "";
     document.querySelectorAll(".doc-card").forEach((c) => ui.syncCardResume(c, c.dataset.id));
+    window.HV_EXTRAS?.renderContinueWatching(document.getElementById("continueSection"), document.getElementById("continueRail"), state.view === "browse" && !hasActiveFilter() && state.sort === "rating", (d) => ui.getOrCreateCard(d));
     updateCounts();
     if (state.view === "history" || state.view === "clips") render();
   }
@@ -377,6 +379,8 @@
   }
 
   function handleEscape() {
+    const sm = document.getElementById("shortcutsModal");
+    if (sm && !sm.hidden) { sm.hidden = true; return; }
     if (els.bookmarkNoteBar && !els.bookmarkNoteBar.hidden) { els.bookmarkNoteBar.hidden = true; return; }
     if (!els.customYtModal.hidden) { els.customYtModal.hidden = true; return; }
     state.openDropdown ? closeAllDropdowns() : (!els.theaterModal.hidden && closeTheater());
@@ -399,7 +403,8 @@
     state.minRating = 8.0;
     state.search = "";
     els.searchInput.value = "";
-    render();
+    window.HV_EXTRAS?.bindExtras(null, () => location.reload());
+  render();
   }
 
   function playNextInQueue() {
@@ -417,7 +422,7 @@
   document.addEventListener("click", closeAllDropdowns);
   document.addEventListener("keydown", handleKeydown);
   let hoverCueTimer = null;
-  [els.topRatedRail, els.catalogGrid, els.worldTimelineView].forEach((c) => {
+  [els.topRatedRail, els.catalogGrid, els.worldTimelineView, document.getElementById("continueRail")].filter(Boolean).forEach((c) => {
     c.addEventListener("click", handleContainerClick);
     c.addEventListener("pointerenter", (e) => {
       const card = e.target.closest?.(".doc-card");
@@ -441,7 +446,8 @@
     if (sel && card && state.lib.watchLater[card.dataset.id]) {
       state.lib.watchLater[card.dataset.id].plan = sel.value;
       saveLibrary();
-      render();
+      window.HV_EXTRAS?.bindExtras(null, () => location.reload());
+  render();
     }
   });
   els.brandHome.addEventListener("click", (e) => { e.preventDefault(); state.view = "browse"; resetAllFilters(); });
@@ -477,6 +483,7 @@
     d ? ui.openTheater(els, d.id, updateCounts, { startSec: r.startSec, skipPush: true }) : (!els.theaterModal.hidden && closeTheater());
   });
 
+  window.HV_EXTRAS?.bindExtras(null, () => location.reload());
   render();
   const initRoute = router.parseRoute();
   const initDoc = initRoute.slug ? docsBySlug.get(initRoute.slug) : null;

@@ -160,6 +160,15 @@
       </div>
     </section>
 
+    <!-- Continue Watching Rail -->
+    <section id="continueSection" class="rail-section" aria-label="Continue Watching" hidden>
+      <div class="section-header">
+        <h2 class="section-title"><span class="title-accent-dot"></span>Continue Watching</h2>
+        <span class="section-sub">Pick up right where you left off</span>
+      </div>
+      <div id="continueRail" class="rail-grid"></div>
+    </section>
+
     <!-- Top Rated Rail -->
     <section id="topRatedSection" class="rail-section" aria-label="Top Rated Documentaries">
       <div class="section-header">
@@ -273,6 +282,7 @@
                 <button id="ctrlAutoBtn" class="ctrl-btn ctrl-btn--text is-active" type="button" aria-label="Auto-Play Next" title="Auto-Play Next">Auto</button>
                 <button id="ctrlSponsorBtn" class="ctrl-btn ctrl-btn--text is-active" type="button" aria-label="Auto-Skip Sponsors" title="Auto-Skip Sponsors (SponsorBlock)">Skip Ads</button>
                 <button id="ctrlAdFreeBtn" class="ctrl-btn ctrl-btn--text" type="button" aria-label="Ad-Free Direct Stream" title="Switch to Ad-Free Mirror Stream">No-Ad</button>
+                <button id="openShortcutsBtn" class="ctrl-btn ctrl-btn--text" type="button" aria-label="Shortcuts and Backup (?)" title="Shortcuts &amp; Backup (?)">?</button>
                 <button id="ctrlFsBtn" class="ctrl-btn" type="button" aria-label="Fullscreen (F)" title="Fullscreen (F)">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                 </button>
@@ -362,6 +372,32 @@
     </div>
   </div>
 
+  <!-- Keyboard Shortcuts & Backup Modal -->
+  <div id="shortcutsModal" class="theater-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" hidden>
+    <div class="custom-yt-shell">
+      <div class="theater-topbar">
+        <h2 id="shortcutsTitle" class="theater-title">Shortcuts &amp; Library Backup</h2>
+        <button id="closeShortcutsBtn" class="icon-close-btn" type="button" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="shortcuts-grid">
+        <div><kbd>Space</kbd> / <kbd>K</kbd> Play / Pause</div>
+        <div><kbd>J</kbd> / <kbd>L</kbd> Seek -10s / +10s</div>
+        <div><kbd>0</kbd>–<kbd>9</kbd> Jump to 0%–90%</div>
+        <div><kbd>[</kbd> / <kbd>]</kbd> Speed Down / Up</div>
+        <div><kbd>B</kbd> Bookmark + Quick Note</div>
+        <div><kbd>C</kbd> OLED Cinema Mode</div>
+        <div><kbd>M</kbd> / <kbd>F</kbd> Mute / Fullscreen</div>
+        <div><kbd>/</kbd> Search · <kbd>?</kbd> This Guide</div>
+      </div>
+      <div class="clip-actions" style="margin-top:16px">
+        <button id="exportBackupBtn" class="btn btn-primary btn-sm" type="button">Export Library Backup (.json)</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer">Import Backup<input id="importBackupInput" type="file" accept=".json" hidden></label>
+      </div>
+    </div>
+  </div>
+
   <script src="data.js"></script>
   <script src="enriched-data.js"></script>
   <script src="js/constants.js"></script>
@@ -371,6 +407,7 @@
   <script src="js/player.js"></script>
   <script src="js/render.js"></script>
   <script src="js/clips.js"></script>
+  <script src="js/extras.js"></script>
   <script src="js/custom-yt.js"></script>
   <script src="js/main.js"></script>
 </body>

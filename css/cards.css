@@ -303,3 +303,33 @@
   margin-top: auto;
 }
 
+.card-status-pill {
+  position: absolute;
+  left: 8px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 11, 14, 0.86);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.shortcuts-grid kbd {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 700;
+}
+
