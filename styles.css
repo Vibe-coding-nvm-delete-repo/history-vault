@@ -846,6 +846,11 @@ select:focus-visible {
   align-items: start;
 }
 
+.theater-primary,
+.theater-sidebar {
+  min-width: 0;
+}
+
 .player-frame-wrap {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -1311,6 +1316,10 @@ select:focus-visible {
     width: 100%;
     min-height: 42px;
     padding: 0 12px;
+  }
+
+  .c-select-label {
+    display: none;
   }
 
   .c-select-value {
