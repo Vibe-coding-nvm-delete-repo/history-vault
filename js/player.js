@@ -150,6 +150,10 @@ window.HV_PLAYER = (() => {
   }
 
   function mountOrLoad(videoId, forcedStartSec = 0) {
+    document.getElementById("adFreeVideo")?.remove();
+    const ytEl = document.getElementById("ytPlayerMount");
+    if (ytEl) ytEl.hidden = false;
+    window.HV_SPONSORBLOCK?.loadSegments(videoId);
     pendingVideoId = videoId;
     pendingStartSec = forcedStartSec;
     isPlaying = true;
@@ -170,6 +174,8 @@ window.HV_PLAYER = (() => {
   }
 
   function seek(seconds) {
+    const vid = document.getElementById("adFreeVideo");
+    if (vid) { vid.currentTime = seconds; vid.play().catch(() => {}); updateTimelineUI(seconds); return; }
     if (ytPlayer?.seekTo) {
       ytPlayer.seekTo(seconds, true);
       ytPlayer.playVideo();
@@ -181,6 +187,8 @@ window.HV_PLAYER = (() => {
   }
 
   function getCurrentTimeSafe() {
+    const vid = document.getElementById("adFreeVideo");
+    if (vid) return vid.currentTime || 0;
     try { return ytPlayer?.getCurrentTime?.() || 0; } catch { return 0; }
   }
 
@@ -208,6 +216,7 @@ window.HV_PLAYER = (() => {
     if (els.scrubThumb) els.scrubThumb.style.left = `${(ratio * 100).toFixed(2)}%`;
     els.liveClock.textContent = `${formatTimestamp(curSec)} / ${formatTimestamp(totalSec)}`;
     updateActiveChapter(enriched[doc.id]?.chapters || [], curSec);
+    window.HV_SPONSORBLOCK?.checkSkip(doc.id, curSec, seek, els.liveChapterLabel);
     if (++tickCount % 4 === 0 && curSec > 10) saveProgress(doc.id, curSec, totalSec);
   }
 
@@ -231,6 +240,9 @@ window.HV_PLAYER = (() => {
     if (timelineTimer) { clearInterval(timelineTimer); timelineTimer = null; }
     const doc = docsById.get(state.activeDocId);
     if (doc) saveProgress(doc.id, getCurrentTimeSafe(), getTotalDuration(doc));
+    document.getElementById("adFreeVideo")?.remove();
+    const ytEl = document.getElementById("ytPlayerMount");
+    if (ytEl) ytEl.hidden = false;
     try { ytPlayer?.pauseVideo?.(); } catch {}
     const frame = document.getElementById("ytFallbackFrame");
     if (frame) frame.src = "";
@@ -247,6 +259,31 @@ window.HV_PLAYER = (() => {
     els.ctrlAutoBtn.textContent = autoPlayNext ? "Auto" : "Manual";
   }
 
+  async function switchAdFree(btn) {
+    const id = state.activeDocId;
+    if (!id || !window.HV_SPONSORBLOCK) return;
+    const prev = btn.textContent;
+    btn.textContent = "Loading…";
+    const url = await window.HV_SPONSORBLOCK.getAdFreeStream(id);
+    if (!url) { btn.textContent = "Busy"; setTimeout(() => { btn.textContent = prev; }, 1600); return; }
+    const cur = getCurrentTimeSafe();
+    try { ytPlayer?.pauseVideo?.(); } catch {}
+    const ytEl = document.getElementById("ytPlayerMount");
+    if (ytEl) ytEl.hidden = true;
+    document.getElementById("adFreeVideo")?.remove();
+    const v = document.createElement("video");
+    v.id = "adFreeVideo";
+    v.src = url;
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.style.cssText = "width:100%;height:100%;background:#000;";
+    if (cur > 2) v.currentTime = cur;
+    els.playerContainer.appendChild(v);
+    btn.classList.add("is-active");
+    btn.textContent = "No-Ad ✓";
+  }
+
   function bindControls(domRefs, endedCb) {
     els = domRefs;
     onEndedCallback = endedCb || null;
@@ -260,6 +297,8 @@ window.HV_PLAYER = (() => {
     els.ctrlVolumeSlider.parentElement.addEventListener("wheel", (e) => { e.preventDefault(); setVolumeFast(prefs.volume + (e.deltaY < 0 ? 5 : -5)); }, { passive: false });
     els.ctrlSleepBtn.addEventListener("click", cycleSleepTimer);
     els.ctrlAutoBtn.addEventListener("click", toggleAutoPlay);
+    document.getElementById("ctrlSponsorBtn")?.addEventListener("click", (e) => window.HV_SPONSORBLOCK?.toggleEnabled(e.currentTarget));
+    document.getElementById("ctrlAdFreeBtn")?.addEventListener("click", (e) => switchAdFree(e.currentTarget));
     els.ctrlFsBtn.addEventListener("click", toggleFullscreen);
     els.speedPills.addEventListener("click", (e) => { const btn = e.target.closest(".speed-pill"); if (btn) setSpeedFast(btn.dataset.speed); });
     els.scrubWrap.addEventListener("click", (e) => {

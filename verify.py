@@ -63,7 +63,7 @@ try:
         ctx = browser.new_context(viewport={"width": 1440, "height": 900})
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
-        page.on("console", lambda m: errors.append(f"console.error: {m.text}") if (m.type == "error" and "pagead" not in m.text and "ERR_FAILED" not in m.text) else None)
+        page.on("console", lambda m: errors.append(f"console.error: {m.text}") if (m.type == "error" and "pagead" not in m.text and "ERR_FAILED" not in m.text and "sponsor.ajay.app" not in (m.location.get("url") or "")) else None)
 
         page.goto("http://127.0.0.1:4175/", wait_until="networkidle")
         page.wait_for_selector("#catalogGrid .doc-card")
@@ -155,6 +155,11 @@ try:
         page.click("#ctrlCinemaBtn")
         page.click("#ctrlSleepBtn")
         assert "30m" in page.text_content("#ctrlSleepBtn").strip(), "Sleep timer did not cycle"
+        assert page.text_content("#ctrlSponsorBtn").strip() == "Skip Ads"
+        page.click("#ctrlSponsorBtn")
+        assert page.text_content("#ctrlSponsorBtn").strip() == "Ads On"
+        page.click("#ctrlSponsorBtn")
+        assert page.locator("#ctrlAdFreeBtn").count() == 1
         page.screenshot(path=os.path.join(QA_DIR, "desktop-theater.png"), full_page=False)
 
         # Switch to Comments tab & verify top YouTube comments (or empty state)

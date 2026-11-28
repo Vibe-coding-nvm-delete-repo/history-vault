@@ -15,6 +15,7 @@ const FILES = [
   "js/constants.js",
   "js/router.js",
   "js/store.js",
+  "js/sponsorblock.js",
   "js/player.js",
   "js/render.js",
   "js/clips.js",
