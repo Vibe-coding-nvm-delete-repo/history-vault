@@ -737,8 +737,10 @@
     const spine = document.createElement("div");
     spine.className = "timeline-spine";
     let totalShown = 0;
+    let shownEras = 0;
 
     eras.forEach((era) => {
+      if (state.era !== "All" && era.id !== state.era) return;
       const eraDocs = docs
         .filter((d) => {
           if (d.era !== era.id) return false;
@@ -759,6 +761,7 @@
 
       if (eraDocs.length === 0) return;
       totalShown += eraDocs.length;
+      shownEras += 1;
       const color = ERA_COLORS[era.id] || "#E5A93C";
 
       const branch = document.createElement("section");
@@ -813,7 +816,7 @@
     wrapFrag.appendChild(spine);
     els.worldTimelineView.innerHTML = "";
     els.worldTimelineView.appendChild(wrapFrag);
-    return totalShown;
+    return { totalShown, shownEras };
   }
 
   function render() {
@@ -858,13 +861,15 @@
     };
     els.catalogHeading.textContent = viewTitles[state.view];
 
+    els.sortDropdown.hidden = state.view === "timeline";
+
     if (state.view === "timeline") {
       els.catalogGrid.hidden = true;
       els.worldTimelineView.hidden = false;
-      const shown = renderWorldTimeline();
-      els.catalogCount.textContent = `${shown} ${shown === 1 ? "film" : "films"} across 7 eras`;
-      els.emptyState.hidden = shown > 0;
-      if (shown === 0) {
+      const { totalShown, shownEras } = renderWorldTimeline();
+      els.catalogCount.textContent = `${totalShown} ${totalShown === 1 ? "film" : "films"} across ${shownEras} ${shownEras === 1 ? "era" : "eras"}`;
+      els.emptyState.hidden = totalShown > 0;
+      if (totalShown === 0) {
         els.emptyTitle.textContent = "No timeline documentaries match your current filters.";
       }
       return;

@@ -1233,9 +1233,8 @@ select:focus-visible {
 .timeline-jump-bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
   padding: 6px 2px 10px;
 }
 
@@ -1539,6 +1538,17 @@ select:focus-visible {
   .branch-cards-grid {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .timeline-jump-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .section-header {
+    flex-wrap: wrap;
+    gap: 6px 12px;
   }
 
   .timeline-spine {
