@@ -223,12 +223,26 @@
   .cat-browse-link {
     display: none;
   }
+  .cat-table {
+    font-size: 12.5px;
+  }
   .cat-sort-btn,
   .cat-table td {
-    padding: 10px 8px;
+    padding: 9px 6px;
+  }
+  .cat-name-cell {
+    gap: 7px;
   }
   .cat-icon-badge {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+  .cat-count-pill,
+  .cat-rating-pill,
+  .cat-avg-len-pill {
+    min-width: 0;
+    padding: 2px 7px;
+    font-size: 11.5px;
   }
 }
