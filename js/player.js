@@ -124,7 +124,7 @@ window.HV_PLAYER = (() => {
     if (ytPlayer || !ytApiReady || !window.YT?.Player || !docs[0]) return;
     const origin = window.location.protocol.startsWith("http") ? window.location.origin : undefined;
     ytPlayer = new window.YT.Player("ytPlayerMount", {
-      host: "https://www.youtube-nocookie.com",
+      host: "https://www.youtube.com",
       videoId: docs[0].id,
       playerVars: { autoplay: 0, controls: 1, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, ...(origin ? { origin } : {}) },
       events: {
@@ -182,7 +182,7 @@ window.HV_PLAYER = (() => {
     const mount = document.getElementById("ytPlayerMount");
     if (!mount) return;
     const startParam = startSeconds > 0 ? `&start=${startSeconds}` : "";
-    mount.innerHTML = `<iframe id="ytFallbackFrame" title="Documentary Player" src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${startParam}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    mount.innerHTML = `<iframe id="ytFallbackFrame" title="Documentary Player" src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${startParam}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   }
 
   function persistCurrentProgress() {
