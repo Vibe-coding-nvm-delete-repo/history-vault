@@ -126,6 +126,12 @@ window.HV_PLAYER = (() => {
           if (pendingVideoId) { const s = pendingStartSec; pendingStartSec = 0; mountOrLoad(pendingVideoId, s); pendingVideoId = null; }
         },
         onStateChange: handleStateChange,
+        onError: (e) => {
+          if (e?.data !== 100 && e?.data !== 101 && e?.data !== 150) return;
+          if (els?.liveChapterLabel) els.liveChapterLabel.textContent = "Embed blocked — trying No-Ad stream…";
+          const adBtn = document.getElementById("ctrlAdFreeBtn");
+          if (adBtn) switchAdFree(adBtn);
+        },
       },
     });
   }
