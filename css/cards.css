@@ -73,6 +73,10 @@
   stroke: var(--accent-emerald);
 }
 
+.rating-ring-pill.is-masterpiece .rating-ring-num {
+  color: var(--accent-emerald);
+}
+
 .rating-ring-num {
   font-size: 13px;
   font-weight: 800;
