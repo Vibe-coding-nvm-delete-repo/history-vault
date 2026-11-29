@@ -1,0 +1,137 @@
+/* Categories Sortable Table View */
+.categories-view {
+  width: 100%;
+}
+
+.cat-table-wrap {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-menu);
+}
+
+.cat-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.cat-table thead {
+  background: var(--bg-card);
+}
+
+.cat-table th {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.cat-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.cat-sort-btn:hover,
+.cat-sort-btn.is-sorted {
+  color: var(--text-primary);
+}
+
+.cat-sort-btn.is-sorted .cat-sort-arrow {
+  color: var(--accent);
+}
+
+.cat-sort-arrow {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.cat-row {
+  cursor: pointer;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 120ms ease;
+}
+
+.cat-row:hover {
+  background: var(--bg-hover);
+}
+
+.cat-table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+.cat-name-cell {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cat-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-runtime-cell {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cat-top-cell {
+  color: var(--text-secondary);
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cat-browse-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .cat-hide-sm,
+  .cat-browse-link {
+    display: none;
+  }
+  .cat-sort-btn,
+  .cat-table td {
+    padding: 11px 10px;
+  }
+}

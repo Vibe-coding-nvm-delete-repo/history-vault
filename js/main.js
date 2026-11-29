@@ -44,6 +44,7 @@
     clearHistoryBtn: document.getElementById("clearHistoryBtn"),
     catalogGrid: document.getElementById("catalogGrid"),
     worldTimelineView: document.getElementById("worldTimelineView"),
+    categoriesView: document.getElementById("categoriesView"),
     clipsView: document.getElementById("clipsView"),
     emptyState: document.getElementById("emptyState"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
@@ -257,10 +258,7 @@
     const gridKey = `${state.view}|${state.era}|${state.category}|${state.sort}|${state.gemsOnly}|${state.minRating}|${state.schedFilter}|${state.search}|${filtered.length}`;
     if (gridKey !== lastGridKey || state.view !== "browse") {
       lastGridKey = gridKey;
-      const frag = document.createDocumentFragment();
-      filtered.forEach((doc) => frag.appendChild(ui.getOrCreateCard(doc, { showSchedule: state.view === "watchLater", watchedAt: doc._watchedAt })));
-      els.catalogGrid.innerHTML = "";
-      els.catalogGrid.appendChild(frag);
+      ui.renderChunkedGrid(els.catalogGrid, filtered, (doc) => ui.getOrCreateCard(doc, { showSchedule: state.view === "watchLater", watchedAt: doc._watchedAt }));
     }
     els.emptyState.hidden = filtered.length > 0;
   }
@@ -274,11 +272,14 @@
     els.scheduleBar.hidden = state.view !== "watchLater";
     els.schedPills.forEach((p) => p.classList.toggle("is-active", p.dataset.sched === state.schedFilter));
     els.clearHistoryBtn.hidden = state.view !== "history" || state.lib.history.length === 0;
-    els.sortDropdown.hidden = state.view === "timeline";
+    els.sortDropdown.hidden = state.view === "timeline" || state.view === "categories";
+    els.categoriesView.hidden = state.view !== "categories";
 
     const showTopRail = state.view === "browse" && !hasActiveFilter() && state.sort === "rating";
     window.HV_EXTRAS?.renderContinueWatching(document.getElementById("continueSection"), document.getElementById("continueRail"), showTopRail, (d) => ui.getOrCreateCard(d));
     const topIds = renderTopRail(showTopRail);
+
+    if (state.view === "categories") return window.HV_CATEGORIES.renderTab(els, render);
 
     if (state.view === "clips") {
       els.catalogGrid.hidden = true;
@@ -424,6 +425,7 @@
   let hoverCueTimer = null;
   [els.topRatedRail, els.catalogGrid, els.worldTimelineView, document.getElementById("continueRail")].filter(Boolean).forEach((c) => {
     c.addEventListener("click", handleContainerClick);
+    c.addEventListener("pointerdown", (e) => { const card = e.target.closest?.(".doc-card"); if (card) player.cueOnHover(card.dataset.id); }, { passive: true });
     c.addEventListener("pointerenter", (e) => {
       const card = e.target.closest?.(".doc-card");
       if (!card) return;

@@ -48,7 +48,8 @@ window.HV_RENDER = (() => {
     const img = document.createElement("img");
     img.src = doc.thumbnail;
     img.alt = doc.title;
-    img.loading = "eager";
+    img.loading = "lazy";
+    img.decoding = "async";
     img.addEventListener("error", () => { if (img.src !== doc.fallbackThumbnail) img.src = doc.fallbackThumbnail; });
 
     const scrim = document.createElement("div");
@@ -382,5 +383,32 @@ window.HV_RENDER = (() => {
     els.closeTheaterBtn.focus();
   }
 
-  return { getOrCreateCard, syncCardButtons, syncCardResume, renderBookmarks, renderWorldTimeline, openTheater };
+  let gridObserver = null;
+  function renderChunkedGrid(gridEl, list, buildCardFn) {
+    if (gridObserver) { gridObserver.disconnect(); gridObserver = null; }
+    gridEl.innerHTML = "";
+    let idx = 0;
+    const appendBatch = (size) => {
+      const end = Math.min(list.length, idx + size);
+      const frag = document.createDocumentFragment();
+      for (; idx < end; idx++) frag.appendChild(buildCardFn(list[idx]));
+      gridEl.appendChild(frag);
+    };
+    appendBatch(48);
+    if (idx >= list.length || typeof IntersectionObserver === "undefined") return appendBatch(list.length - idx);
+    const sentinel = document.createElement("div");
+    sentinel.className = "grid-sentinel";
+    sentinel.style.cssText = "grid-column:1/-1;height:1px;";
+    gridEl.appendChild(sentinel);
+    gridObserver = new IntersectionObserver((entries) => {
+      if (!entries[0]?.isIntersecting) return;
+      sentinel.remove();
+      appendBatch(48);
+      if (idx < list.length) gridEl.appendChild(sentinel);
+      else { gridObserver.disconnect(); gridObserver = null; }
+    }, { rootMargin: "600px" });
+    gridObserver.observe(sentinel);
+  }
+
+  return { getOrCreateCard, syncCardButtons, syncCardResume, renderBookmarks, renderWorldTimeline, renderChunkedGrid, openTheater };
 })();

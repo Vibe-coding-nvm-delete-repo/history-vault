@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/cards.css">
   <link rel="stylesheet" href="css/theater.css">
   <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/categories.css">
   <link rel="stylesheet" href="css/sidebar.css">
 </head>
 <body>
@@ -32,6 +33,10 @@
         <button class="lib-tab" data-view="timeline" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
           <span>World Timeline</span>
+        </button>
+        <button class="lib-tab" data-view="categories" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <span>Categories</span>
         </button>
         <button class="lib-tab" data-view="watchLater" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -192,6 +197,7 @@
       </div>
       <div id="catalogGrid" class="catalog-grid"></div>
       <div id="worldTimelineView" class="world-timeline" hidden></div>
+      <div id="categoriesView" class="categories-view" hidden></div>
       <div id="clipsView" class="clips-grid" hidden></div>
       <div id="emptyState" class="empty-state" hidden>
         <p id="emptyTitle" class="empty-title">No documentaries match your filter.</p>
@@ -406,6 +412,7 @@
   <script src="js/sponsorblock.js"></script>
   <script src="js/player.js"></script>
   <script src="js/render.js"></script>
+  <script src="js/categories.js"></script>
   <script src="js/clips.js"></script>
   <script src="js/extras.js"></script>
   <script src="js/custom-yt.js"></script>
