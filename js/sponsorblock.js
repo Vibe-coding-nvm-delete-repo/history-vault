@@ -49,9 +49,30 @@ window.HV_SPONSORBLOCK = (() => {
     return pick.url;
   }
 
+  const streamUrlCache = new Map();
+
+  async function fetchLocalStream(videoId) {
+    const bases = ["http://127.0.0.1:4173", ""];
+    for (const base of bases) {
+      try {
+        const res = await fetch(`${base}/api/stream?id=${encodeURIComponent(videoId)}`, { signal: AbortSignal.timeout(10000) });
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (json?.url) return { url: json.url, audioUrl: json.audioUrl || null };
+      } catch {}
+    }
+    return null;
+  }
+
   async function getAdFreeStream(videoId) {
+    if (streamUrlCache.has(videoId)) return streamUrlCache.get(videoId);
+    const local = await fetchLocalStream(videoId);
+    if (local) { streamUrlCache.set(videoId, local); return local; }
     try {
-      return await Promise.any(PIPED.map((h) => fetchStreamUrl(h, videoId)));
+      const url = await Promise.any(PIPED.map((h) => fetchStreamUrl(h, videoId)));
+      const res = url ? { url, audioUrl: null } : null;
+      if (res) streamUrlCache.set(videoId, res);
+      return res;
     } catch {
       return null;
     }

@@ -161,6 +161,7 @@ window.HV_PLAYER = (() => {
 
   function mountOrLoad(videoId, forcedStartSec = 0) {
     document.getElementById("adFreeVideo")?.remove();
+    document.getElementById("adFreeAudio")?.remove();
     const ytEl = document.getElementById("ytPlayerMount");
     if (ytEl) ytEl.hidden = false;
     window.HV_SPONSORBLOCK?.loadSegments(videoId);
@@ -262,6 +263,7 @@ window.HV_PLAYER = (() => {
     if (timelineTimer) { clearInterval(timelineTimer); timelineTimer = null; }
     persistCurrentProgress();
     document.getElementById("adFreeVideo")?.remove();
+    document.getElementById("adFreeAudio")?.remove();
     const ytEl = document.getElementById("ytPlayerMount");
     if (ytEl) ytEl.hidden = false;
     try { ytPlayer?.pauseVideo?.(); } catch {}
@@ -280,25 +282,40 @@ window.HV_PLAYER = (() => {
     els.ctrlAutoBtn.textContent = autoPlayNext ? "Auto" : "Manual";
   }
 
+  function mountSyncedAudio(v, audioUrl) {
+    if (!audioUrl) return;
+    const a = document.createElement("audio");
+    a.id = "adFreeAudio";
+    a.src = audioUrl;
+    v.addEventListener("play", () => { a.currentTime = v.currentTime; a.play().catch(() => {}); });
+    v.addEventListener("pause", () => a.pause());
+    v.addEventListener("seeking", () => { a.currentTime = v.currentTime; });
+    v.addEventListener("ratechange", () => { a.playbackRate = v.playbackRate; });
+    v.addEventListener("volumechange", () => { a.muted = v.muted; a.volume = v.volume; });
+    els.playerContainer.appendChild(a);
+  }
+
   async function switchAdFree(btn) {
     const id = state.activeDocId;
     if (!id || !window.HV_SPONSORBLOCK) return;
     const prev = btn.textContent;
     btn.textContent = "Loading…";
-    const url = await window.HV_SPONSORBLOCK.getAdFreeStream(id);
-    if (!url) { btn.textContent = "Busy"; setTimeout(() => { btn.textContent = prev; }, 1600); return; }
+    const stream = await window.HV_SPONSORBLOCK.getAdFreeStream(id);
+    if (!stream?.url) { btn.textContent = "Busy"; setTimeout(() => { btn.textContent = prev; }, 1600); return; }
     const cur = getCurrentTimeSafe();
     try { ytPlayer?.pauseVideo?.(); } catch {}
     const ytEl = document.getElementById("ytPlayerMount");
     if (ytEl) ytEl.hidden = true;
     document.getElementById("adFreeVideo")?.remove();
+    document.getElementById("adFreeAudio")?.remove();
     const v = document.createElement("video");
     v.id = "adFreeVideo";
-    v.src = url;
+    v.src = stream.url;
     v.controls = true;
     v.autoplay = true;
     v.playsInline = true;
     v.style.cssText = "width:100%;height:100%;background:#000;";
+    mountSyncedAudio(v, stream.audioUrl);
     if (cur > 2) v.currentTime = cur;
     els.playerContainer.appendChild(v);
     btn.classList.add("is-active");
