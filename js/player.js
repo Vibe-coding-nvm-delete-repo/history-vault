@@ -113,6 +113,13 @@ window.HV_PLAYER = (() => {
     }
   }
 
+  function handlePlayerError(e) {
+    if (!e || ![100, 101, 150].includes(e.data)) return;
+    if (els?.liveChapterLabel) els.liveChapterLabel.textContent = "Embed blocked — trying No-Ad stream…";
+    const adBtn = document.getElementById("ctrlAdFreeBtn");
+    if (adBtn) switchAdFree(adBtn);
+  }
+
   function prewarmPlayer() {
     if (ytPlayer || !ytApiReady || !window.YT?.Player || !docs[0]) return;
     const origin = window.location.protocol.startsWith("http") ? window.location.origin : undefined;
@@ -126,12 +133,7 @@ window.HV_PLAYER = (() => {
           if (pendingVideoId) { const s = pendingStartSec; pendingStartSec = 0; mountOrLoad(pendingVideoId, s); pendingVideoId = null; }
         },
         onStateChange: handleStateChange,
-        onError: (e) => {
-          if (e?.data !== 100 && e?.data !== 101 && e?.data !== 150) return;
-          if (els?.liveChapterLabel) els.liveChapterLabel.textContent = "Embed blocked — trying No-Ad stream…";
-          const adBtn = document.getElementById("ctrlAdFreeBtn");
-          if (adBtn) switchAdFree(adBtn);
-        },
+        onError: handlePlayerError,
       },
     });
   }
